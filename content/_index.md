@@ -4,11 +4,11 @@ description: I’m Wade Kaiser, a software engineer in the Atlanta area. These a
 heading: I solve problems, mostly with software.
 projects:
   - name: Go renderer
-    line: I wanted to understand 3D graphics from first principles, so I wrote a small renderer in Go. It began on the CPU and can now use the graphics card too.
+    line: I wanted to understand 3D graphics from first principles, so I built a small renderer in Go. It began on the CPU and can now use the graphics card too.
     kind: Graphics
     link: https://github.com/Muddl/go_toy_renderer
   - name: Thyme & Place
-    line: Estimates what’s in season where you live, using monthly climate averages for 1991 to 2020. I check the estimates against published seasonal guides.
+    line: Estimates which fruit and vegetables are in season where you live, using monthly climate averages for 1991 to 2020. I check the estimates against published seasonal guides.
     kind: Web app
     link: https://github.com/Muddl/thymeandplace
   - name: Puzzle Nook
@@ -16,7 +16,7 @@ projects:
     kind: Games
     link: https://puzzles.wkaiser.com
   - name: Riot API MCP servers
-    line: These let an AI model look up League of Legends and Teamfight Tactics data. The build fails if one part of the code reaches into another it shouldn’t.
+    line: Two servers that let an AI model look up League of Legends and Teamfight Tactics data. If a change connects parts of the code that should stay separate, the build fails.
     kind: Tool
     link: https://github.com/Muddl/riot-api-mcp-server
 ---
