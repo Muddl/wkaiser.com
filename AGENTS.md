@@ -12,7 +12,26 @@ Wade Kaiser's portfolio. Serious problems, light touch: the writing leads, the p
 - **The words arrive before any script runs.** A script may add to a page, never carry it.
 - **The repository is public, and so is its history.** No phone numbers, home address, email addresses or private drafts.
 - **Fix the page, not the check.** If a check is wrong, change it in its own commit and say why.
-- **Everything goes through a pull request.** Merging publishes, so leave that to Wade.
+- **Everything goes through a pull request, usually into `develop`.** Merging into `main` publishes. Leave every merge to Wade. See [Branches](#branches).
+
+## Branches
+
+`develop` holds finished work that isn't online yet. `main` is what's online, and only `main` publishes.
+
+| To | Start from | Name | Pull request into |
+|---|---|---|---|
+| Change anything | `develop` | Any short name, such as `feature/timeline` | `develop` |
+| Publish what's on `develop` | `develop` | `release/` and the date, such as `release/2027-01-04` | `main` |
+| Fix something online that can't wait | `main` | `hotfix/` and what it fixes | `main` |
+
+- **After every merge into `main`, open a pull request from `main` into `develop`.** Otherwise the next release is stopped, because it would be missing what's online.
+- **Merge with "Create a merge commit".** Squash and rebase make new copies of the commits, and git can no longer tell that the two branches hold the same work.
+- **On a release branch, only fix what's wrong with that release.** New work waits on `develop`.
+- **To undo a release,** start a `hotfix/` branch from `main` and run `git revert -m 1` on the release's merge commit. GitHub's Revert button won't do, because `Checks` stops the branch it makes. Merging `main` into `develop` afterwards takes the work off `develop` too. To bring it back, start a branch from `develop` and revert the revert.
+
+`Checks` stops a pull request into `main` that doesn't fit. The rules are in `.github/check-branches.sh`.
+
+Dependabot's regular updates and the weekly Hugo update go into `develop`. Dependabot's security fixes go straight into `main`, because GitHub always sends them to the default branch. Open a pull request from `main` into `develop` after those too.
 
 ## Writing a page
 
@@ -56,5 +75,6 @@ The home page's words, project list and figure are all in `content/_index.md`. I
 - **Inline styles and scripts are blocked** by the security policy, `style="..."` included. A script can still set `element.style`.
 - **A crawler named in `robots.txt` ignores the rules for everyone else.** A new rule for everyone has to be repeated in the AI group.
 - **`security.txt` runs out.** Its date has to be less than a year away. The weekly job fails 45 days before.
+- **GitHub reads `dependabot.yml` and the weekly jobs from `main`.** A change to them does nothing until it's released.
 - **Hugo's version is in `.hugo-version`, with its checksum.** A weekly job opens a pull request when there's a newer one. Its checks wait until Wade presses "Approve workflows to run". Never go below 0.173.0, which fixed a security problem.
 - **The list of AI crawlers is in `hugo.toml`.** New ones appear, so check it when you're in there.
