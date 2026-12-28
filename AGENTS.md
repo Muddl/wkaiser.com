@@ -42,10 +42,17 @@ After making or changing a live figure, run `npm run stills`. It takes the pictu
 
 The home page's words, project list and figure are all in `content/_index.md`. In the CV, each `###` under a `##` is an entry, and a line in italics right after it is when.
 
+## Testing
+
+`npm test` builds the site and runs both kinds of check:
+
+- **`tests/features/`** has what a visitor does or sees, and the choices Wade makes, as Gherkin scenarios that run in Playwright. A new behavior starts here, in plain words. The code for each line is in the file of the same name in `steps/`.
+- **`tests/*.spec.mjs`** has the rules every page and file follows, such as links, contrast and share previews. New pages are covered without adding anything.
+
 ## Things that will catch you out
 
 - **`placeholder = true` in `hugo.toml` keeps every page out of search engines.** Set it to `false` once the placeholder words are gone.
-- **The site has to work from a folder too,** since GitHub serves it at muddl.github.io/wkaiser.com/ until the domain is connected. In templates use `relURL` or `.RelPermalink`, never a plain `/`.
+- **The site has to work from a folder too,** so it can be moved or previewed anywhere. In templates use `relURL` or `.RelPermalink`, never a plain `/`.
 - **Inline styles and scripts are blocked** by the security policy, `style="..."` included. A script can still set `element.style`.
 - **A crawler named in `robots.txt` ignores the rules for everyone else.** A new rule for everyone has to be repeated in the AI group.
 - **`security.txt` runs out.** Its date has to be less than a year away. The weekly job fails 45 days before.

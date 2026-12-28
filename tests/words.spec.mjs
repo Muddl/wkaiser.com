@@ -129,14 +129,11 @@ test('security.txt is there and not about to expire', () => {
   expect(days, 'the date should be less than a year away').toBeLessThan(366);
 });
 
-test('a made-up address shows the 404 page, at any depth', async ({ page }) => {
+test('the 404 page has its styles at any depth, and no address of its own', async ({ page }) => {
   const answer = await page.goto('/not/a/real/page');
   expect(answer.status()).toBe(404);
-  await expect(page.locator('h1')).toHaveText('That page isn’t here');
   await expect(page.locator('link[rel=canonical], script[type="application/ld+json"]')).toHaveCount(0);
   expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('Libre Franklin');
-  for (const link of await page.locator('a[href^="/"]').evaluateAll((all) => all.map((a) => a.getAttribute('href'))))
-    expect((await page.request.get(link)).status(), link).toBe(200);
 });
 
 test('the tab icons are there at the right sizes', () => {
@@ -147,7 +144,7 @@ test('the tab icons are there at the right sizes', () => {
   expect(existsSync('public/icon.svg')).toBe(true);
 });
 
-// Before the domain is connected, GitHub serves the site from a folder: muddl.github.io/wkaiser.com/.
+// Without its domain, GitHub would serve the site from a folder: muddl.github.io/wkaiser.com/.
 test('it also works from a folder of another address', () => {
   const folder = mkdtempSync(join(tmpdir(), 'site-'));
   execFileSync('hugo', ['--quiet', '--destination', folder, '--baseURL', 'https://example.com/folder/']);

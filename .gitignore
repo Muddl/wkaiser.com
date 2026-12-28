@@ -5,3 +5,4 @@ test-results/
 playwright-report/
 .hugo_build.lock
 .DS_Store
+.features-gen/

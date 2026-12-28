@@ -3,6 +3,6 @@
   "plugins": ["eslint"],
   "env": { "builtin": true, "browser": true },
   "rules": { "no-undef": "error", "no-redeclare": "error", "no-unused-vars": "error" },
-  "ignorePatterns": ["public/**"],
+  "ignorePatterns": ["public/**", ".features-gen/**"],
   "overrides": [{ "files": ["**/*.mjs"], "env": { "node": true } }]
 }

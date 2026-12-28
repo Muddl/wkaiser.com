@@ -53,8 +53,8 @@ jobs:
       - uses: ./.github/actions/hugo
       - id: pages
         uses: actions/configure-pages@v6
-      # GitHub says where the site lives, so the same build works before and after the domain is connected.
-      - run: hugo --panicOnWarning --baseURL "$ADDRESS/"
+      # GitHub says where the site lives. It says http until "Enforce HTTPS" is on, but the pages should always name the https address.
+      - run: hugo --panicOnWarning --baseURL "${ADDRESS/#http:/https:}/"
         env:
           ADDRESS: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v5
