@@ -21,7 +21,7 @@ projects:
     link: https://github.com/Muddl/riot-api-mcp-server
 ---
 
-I’m Wade, a software engineer in the Atlanta area. I work at Mastercard, and at home I make tools, games and the odd renderer. There’s more [about me](/about/).
+I’m Wade. I make tools, games and the odd renderer. There’s more [about me](/about/).
 
 <live-figure script="solids.js">
 
