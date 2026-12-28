@@ -1,5 +1,5 @@
 Feature: Timeline
-  The same projects, in the order they happened. Wade writes each one once, in the list the projects page uses.
+  The same projects, newest first. Wade writes each one once, in the list the projects page uses.
 
   Scenario: Going from the projects to the timeline and back
     When I open the projects page

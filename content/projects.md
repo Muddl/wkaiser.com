@@ -10,13 +10,13 @@ menus:
 # `page` is optional: a page on this site to read about it, such as /writing/name.
 projects:
   - name: Go renderer
-    line: I wanted to understand 3D graphics from first principles, so I wrote a small renderer in Go. It began on the CPU and can now use the graphics card too.
+    line: I wanted to understand 3D graphics from first principles, so I built a small renderer in Go. It began on the CPU and can now use the graphics card too.
     kind: Graphics
     started: 2025-10-10
     links:
       - https://github.com/Muddl/go_toy_renderer
   - name: Thyme & Place
-    line: Estimates what’s in season where you live, using monthly climate averages for 1991 to 2020. I check the estimates against published seasonal guides. It hasn’t launched yet.
+    line: Estimates which fruit and vegetables are in season where you live, using monthly climate averages for 1991 to 2020. I check the estimates against published seasonal guides. It hasn’t launched yet.
     kind: Web app
     started: 2026-09-25
     links:
@@ -29,7 +29,7 @@ projects:
       - https://puzzles.wkaiser.com
       - https://github.com/Muddl/puzzle-nook
   - name: Riot API MCP servers
-    line: Lets an AI model look up League of Legends and Teamfight Tactics data. The build fails if one part of the code reaches into another it shouldn’t.
+    line: Two servers that let an AI model look up League of Legends and Teamfight Tactics data. If a change connects parts of the code that should stay separate, the build fails.
     kind: Tool
     started: 2025-03-22
     links:
@@ -42,19 +42,19 @@ projects:
       - https://github.com/Muddl/raytracing-in-weekend
       - https://github.com/Muddl/raytracing-next-weekend
   - name: Just Compiler
-    line: An unfinished compiler for Julia, written in Rust for a class. Parsing mostly works, but it can’t run a program yet. I ported it from a project called first-step-rust.
+    line: An unfinished compiler for Julia, written in Rust for a class. It reads some of the language but can’t run a program. I adapted it from first-step-rust, a compiler for a small example language.
     kind: Class project
     started: 2021-11-14
     links:
       - https://github.com/Muddl/just-compiler
       - https://github.com/pku-minic/first-step-rust
   - name: This site
-    line: My portfolio, kept as plain markdown files, so the words are still mine if I move it or take it down.
+    line: My portfolio. The writing is kept as plain markdown files, so I can take it with me if I move the site or take it down.
     kind: Website
-    started: 2026-12-27
+    started: 2026-12-28
     page: /colophon
     links:
       - https://github.com/Muddl/wkaiser.com
 ---
 
-Here are [the same projects by date](/timeline/).
+You can also see [the same projects by date](/timeline/).

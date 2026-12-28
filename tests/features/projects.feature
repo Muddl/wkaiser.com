@@ -1,6 +1,6 @@
 Feature: Projects
   One page lists what Wade has made. Each project says what it's for in a sentence and where to find it.
-  It gets a link of its own once there's a page to read about it, and it looks finished without one.
+  Its name becomes a link once there's a page to read about it, and it looks finished without one.
 
   Scenario: Finding the projects
     When I choose Projects from the menu on the home page

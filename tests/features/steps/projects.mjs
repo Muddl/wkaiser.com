@@ -1,43 +1,17 @@
 import { expect } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { built } from '../../pages.mjs';
-import { serve } from '../../server.mjs';
+import { NEW, copyWithNew, listed } from '../../projects.mjs';
 import { Given, When, Then } from './setup.mjs';
 
-// The list as Wade wrote it: a few "name: words" lines for each project.
-const source = readFileSync('content/projects.md', 'utf8');
-export const listed = source.split(/^---$/m)[1].split(/^ {2}- /m).slice(1).map((entry) => {
-  const detail = (name) => entry.match(new RegExp(`^\\s*${name}: (.*)$`, 'm'))?.[1];
-  return { name: detail('name'), line: detail('line'), kind: detail('kind'), started: detail('started'), page: detail('page'), links: [...entry.matchAll(/^\s+- (https:.*)$/gm)].map((m) => m[1]) };
-});
-
-// Builds a copy of the site with one more project at the top of the list, and opens that copy from then on.
-export const NEW = { name: 'A new project', line: 'Only here for this test.', kind: 'Tool', started: '2020-02-03' };
-export async function add(kept, folder, details) {
-  const content = join(folder, 'content'), site = join(folder, 'site');
-  cpSync('content', content, { recursive: true });
-  if (details.page) {
-    const folder = join(content, details.page);
-    mkdirSync(folder, { recursive: true });
-    writeFileSync(join(folder, 'index.md'), '---\ntitle: About a new project\ndescription: One more write-up, only here for this test.\ndate: 2026-01-01\n---\n\nHello.\n');
-    writeFileSync(join(folder, 'thumb.svg'), '<svg class="thumb" viewBox="0 0 160 96" aria-hidden="true"><rect class="f-signal" x="60" y="28" width="40" height="40"/></svg>\n');
-  }
-  const entry = Object.entries({ ...NEW, ...details }).filter(([, value]) => value).map(([name, value]) => `${name}: ${value}`);
-  writeFileSync(join(content, 'projects.md'), source.replace(/^projects:$/m, `projects:\n  - ${entry.join('\n    ')}\n    links:\n      - https://github.com/Muddl/a-new-project`));
-  try { execFileSync('hugo', ['--panicOnWarning', '--contentDir', content, '--destination', site], { stdio: 'pipe' }); }
-  catch (problem) { kept.problem = String(problem.stderr) + String(problem.stdout); return; }
-  kept.server = await serve(0, site);
-  kept.site = `http://localhost:${kept.server.address().port}`;
-}
+// Lines that need a list Wade hasn't written open a copy of the site from then on.
+const copy = async (kept, folder, details) => { Object.assign(kept, await copyWithNew(folder, details)); };
 
 const rows = (page) => page.locator('main .row');
 const added = (page) => page.locator('main .row, main .timeline li').filter({ has: page.getByRole('heading', { name: NEW.name }) });
 
-Given('Wade lists a project without a write-up', async ({ kept, $testInfo }) => { await add(kept, $testInfo.outputPath('copy'), {}); });
-Given('Wade links a project to its write-up', async ({ kept, $testInfo }) => { await add(kept, $testInfo.outputPath('copy'), { page: '/writing/about-a-new-project' }); });
-Given(/^Wade lists a project without its (\w+)$/, async ({ kept, $testInfo }, detail) => { await add(kept, $testInfo.outputPath('copy'), { [detail]: '' }); });
+Given('Wade lists a project without a write-up', async ({ kept, $testInfo }) => { await copy(kept, $testInfo.outputPath('copy'), {}); });
+Given('Wade links a project to its write-up', async ({ kept, $testInfo }) => { await copy(kept, $testInfo.outputPath('copy'), { page: '/writing/about-a-new-project' }); });
+Given(/^Wade lists a project without its (\w+)$/, async ({ kept, $testInfo }, detail) => { await copy(kept, $testInfo.outputPath('copy'), { [detail]: '' }); });
 
 When('I choose Projects from the menu on the home page', async ({ page }) => {
   await page.goto('/');

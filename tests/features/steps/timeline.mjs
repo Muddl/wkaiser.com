@@ -1,13 +1,13 @@
 import { expect } from '@playwright/test';
 import { built } from '../../pages.mjs';
-import { NEW, add, listed } from './projects.mjs';
+import { NEW, copyWithNew, listed } from '../../projects.mjs';
 import { Given, When, Then } from './setup.mjs';
 
 const month = (date) => new Date(date).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const newestFirst = [...listed].sort((a, b) => String(b.started).localeCompare(String(a.started)));
 const entries = (page) => page.locator('main .timeline > li');
 
-Given('Wade lists a project that began on {string}', async ({ kept, $testInfo }, started) => { await add(kept, $testInfo.outputPath('copy'), { started }); });
+Given('Wade lists a project that began on {string}', async ({ kept, $testInfo }, started) => { Object.assign(kept, await copyWithNew($testInfo.outputPath('copy'), { started })); });
 Given('my screen is {int} pixels wide', async ({ page }, width) => { await page.setViewportSize({ width, height: 844 }); });
 
 When('I choose {string}', async ({ page }, words) => { await page.locator('main').getByRole('link', { name: words, exact: true }).click(); });
