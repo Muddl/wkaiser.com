@@ -14,7 +14,7 @@ npm test
 
 They cover links, headings, captions, share previews, structured data, crawlers and pages for people, color contrast, five screen widths, light and dark, and pages without scripts. `CHROMIUM=/path/to/chromium` uses a browser you already have.
 
-If one fails, fix the page. After a fix, run only what failed: `npx playwright test -g "its name"` after `npm run build`.
+If one fails, fix the page. After a fix, run only what failed: `npx playwright test -g "its name"` after `npm run build && npx bddgen`. A change in what a visitor can do needs a scenario in `tests/features/`.
 
 ## 2. Look at it yourself
 
