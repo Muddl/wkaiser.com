@@ -6,9 +6,14 @@ Each link is the markdown behind a page. The page itself is at the same address 
 
 ## Pages
 
-{{ range where site.RegularPages "Section" "ne" "writing" }}{{ template "line" . }}{{ end }}
+{{ range where site.RegularPages "Section" "not in" (slice "writing" "demos") }}{{ template "line" . }}{{ end }}
 ## Writing
 
 {{ range where site.RegularPages "Section" "writing" }}{{ template "line" . }}{{ end }}
+
+{{- with site.GetPage "/demos" }}
+## Demos
+
+{{ template "line" . }}{{ range .RegularPages }}{{ template "line" . }}{{ end }}{{ end }}
 {{- define "line" }}{{ $page := . }}{{ with partial "markdown-copy.html" . }}- [{{ $page.Title }}]({{ . }}): {{ $page.Description }}
 {{ end }}{{ end }}
