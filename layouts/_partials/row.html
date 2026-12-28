@@ -3,6 +3,14 @@
   <div>
     {{ printf "<h%d>" .level | safeHTML }}{{ with .page }}<a href="{{ .RelPermalink }}">{{ $.name }}</a>{{ else with .link }}<a href="{{ . }}">{{ $.name }}</a>{{ else }}{{ .name }}{{ end }}{{ printf "</h%d>" .level | safeHTML }}
     <p>{{ .line }}{{ with .kind }} <span class="quiet">{{ . }}.</span>{{ end }}</p>
+    {{- /* `links` are addresses elsewhere, for a row that has a few. */}}
+    {{- with .links }}
+    <ul class="elsewhere">
+      {{- range . }}
+      <li><a href="{{ . }}">{{ partial "address-name.html" . }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
   </div>
   {{- with .page }}{{ with .Resources.Get "thumb.svg" }}
   {{ .Content | safeHTML }}

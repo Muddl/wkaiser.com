@@ -1,0 +1,3 @@
+{{- /* What to call an address: "puzzle-nook on GitHub" or "puzzles.wkaiser.com". */}}
+{{- $url := urls.Parse . }}
+{{- return cond (eq $url.Host "github.com") (printf "%s on GitHub" (path.Base $url.Path)) $url.Host }}

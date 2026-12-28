@@ -1,0 +1,11 @@
+{{- /* The same list, newest first. `began` is each project's `started`, as a date. */}}
+{{- $page := site.GetPage "/projects" }}
+{{- $dated := slice }}
+{{- range partial "projects.html" $page }}
+  {{- if .started }}
+    {{- $dated = $dated | append (merge . (dict "began" (time.AsTime .started))) }}
+  {{- else }}
+    {{- errorf "%s: the project %q is missing %q" $page.File.Path .name "started" }}
+  {{- end }}
+{{- end }}
+{{- return sort $dated "began" "desc" }}
