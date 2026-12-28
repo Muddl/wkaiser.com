@@ -72,7 +72,7 @@ for (const path of pages) {
     expect({ copy: has(`${path}index.md`), linked: await page.locator('link[type="text/markdown"]').count(), snippet: !robots.includes('nosnippet'), skipped })
       .toEqual({ copy: !people, linked: people ? 0 : 1, snippet: !people, skipped: people });
     if (people) expect(listed).toBe(false);
-    else if (path !== '/' && path !== '/writing/') expect(listed).toBe(true);
+    else if (!['/', '/writing/', '/demos/'].includes(path)) expect(listed).toBe(true);
   });
 }
 

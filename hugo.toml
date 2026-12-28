@@ -28,17 +28,13 @@ name = "Writing"
 pageRef = "/writing"
 weight = 1
 [[menus.main]]
-name = "Demos"
-pageRef = "/demos"
-weight = 3
-[[menus.main]]
 name = "About"
 pageRef = "/about"
-weight = 8
+weight = 2
 [[menus.main]]
 name = "CV"
 pageRef = "/cv"
-weight = 9
+weight = 3
 
 [outputFormats.llms]
 mediaType = "text/plain"
