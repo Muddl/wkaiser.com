@@ -5,8 +5,9 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
-description = "Placeholder description. One sentence on who Wade is and what this site is for."
+description = "I’m Wade Kaiser, a software engineer in the Atlanta area. These are some of the things I’ve made."
 github = "https://github.com/Muddl"
+linkedin = "https://www.linkedin.com/in/wkaiser"
 source = "https://github.com/Muddl/wkaiser.com"
 # While this is true, every page asks search engines not to list it.
 # Set it to false once the placeholder words are gone.
@@ -31,10 +32,6 @@ weight = 1
 name = "About"
 pageRef = "/about"
 weight = 2
-[[menus.main]]
-name = "CV"
-pageRef = "/cv"
-weight = 3
 
 [outputFormats.llms]
 mediaType = "text/plain"

@@ -6,7 +6,9 @@
   </div>
   <ul class="links">
     <li><a href="{{ site.Home.RelPermalink }}">The home page</a></li>
-    <li><a href="{{ (site.GetPage "/writing").RelPermalink }}">Everything I’ve written</a></li>
+    {{- with (site.GetPage "/writing").RelPermalink }}
+    <li><a href="{{ . }}">Everything I’ve written</a></li>
+    {{- end }}
   </ul>
 </main>
 {{ end }}

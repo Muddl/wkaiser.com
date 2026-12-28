@@ -7,6 +7,9 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['github']] : 'list',
   use: {
     baseURL: 'http://localhost:4173',
+    // npm run evidence keeps a video and a picture of each test, in test-results/
+    video: process.env.EVIDENCE ? 'on' : 'off',
+    screenshot: process.env.EVIDENCE ? { mode: 'on', fullPage: true } : 'off',
     launchOptions: { executablePath: process.env.CHROMIUM }, // an already installed browser, if there is one
   },
   projects: [

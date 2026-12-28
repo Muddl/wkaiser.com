@@ -1,4 +1,5 @@
 ---
 title: Writing
-description: Placeholder. What I made, why I made it, and how I thought it through.
+draft: true
+description: The problems behind my projects, and what I decided.
 ---

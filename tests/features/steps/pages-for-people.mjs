@@ -10,6 +10,9 @@ function publish(kept, folder, details) {
   const content = join(folder, 'content');
   cpSync('content', content, { recursive: true });
   mkdirSync(join(content, 'writing/a-new-page'), { recursive: true });
+  // The Writing page is a draft until there's something in it.
+  const list = join(content, 'writing/_index.md');
+  writeFileSync(list, readFileSync(list, 'utf8').replace(/^draft: true\n/m, ''));
   writeFileSync(join(content, 'writing/a-new-page/index.md'), `---\ntitle: A new page\ndescription: One more page, only here for this test.\ndate: 2026-01-01\n${details}---\n\nHello.\n`);
   execFileSync('hugo', ['--quiet', '--panicOnWarning', '--contentDir', content, '--destination', join(folder, 'site')]);
   kept.read = (path) => readFileSync(join(folder, 'site', path), 'utf8');
