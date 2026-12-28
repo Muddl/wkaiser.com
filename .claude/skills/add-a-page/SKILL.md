@@ -21,8 +21,9 @@ If the answer to 2 is people only, say that its markdown will still be public in
 
 - A write-up: a folder in `content/writing/` with a short name in lowercase and dashes, and `index.md` inside. `content/writing/sample-write-up/` shows every kind of block.
 - Any other page: one file in `content/`. The menu holds five links at most, so link to it from another page unless Wade wants it there.
+- A blog post: a folder in `content/blog/`, set up the same way. It needs no particular sections. `tests/samples/blog/every-kind-of-block/` shows what it can hold.
 - Fill in `title`, `description` and `date`. Add `audience: people` only if that was the answer.
-- Put in the section headings: The problem, How it works, What I decided, What I'd change.
+- In a write-up, put in the section headings: The problem, How it works, What I decided, What I'd change.
 
 ## 3. Fill it with Wade's material
 

@@ -1,0 +1,27 @@
+{{ define "main" }}
+<main class="writeup">
+  <div class="title-block">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </div>
+  {{- with .RegularPages }}
+  <ul class="timeline">
+    {{- range . }}
+    <li>
+      <time class="when" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      <div>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ .Description }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  <div class="text">
+    {{- if not .RegularPages }}
+    <p>No posts yet.</p>
+    {{- end }}
+    {{ .Content }}
+  </div>
+</main>
+{{ end }}

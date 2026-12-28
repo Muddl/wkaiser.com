@@ -1,5 +1,9 @@
 {{- /* Splits a page at its headings. Side notes move beside the section they were written in. */}}
 {{- $html := partial "figures.html" .Content }}
+{{- if eq .Section "blog" }}
+  {{- /* A post says when it was posted in its first side note. */}}
+  {{- $html = printf `<aside><p>Posted <time datetime="%s">%s</time></p></aside>%s` (.Date.Format "2006-01-02") (.Date.Format "January 2, 2006") $html }}
+{{- end }}
 {{- $aside := `(?s)<aside>.*?</aside>` }}
 {{- range split (replaceRE `<h2` "\x00<h2" $html) "\x00" }}
   {{- with strings.TrimSpace . }}

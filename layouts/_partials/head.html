@@ -33,8 +33,11 @@
 {{- with partial "markdown-copy.html" . }}
 <link rel="alternate" type="text/markdown" href="{{ . }}">
 {{- end }}
+{{- with site.Home.OutputFormats.Get "feed" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+{{- end }}
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:type" content="{{ cond (eq .Type "writing") (cond .IsPage "article" "website") "website" }}">
+<meta property="og:type" content="{{ cond (and .IsPage (in (slice "writing" "blog") .Type)) "article" "website" }}">
 <meta property="og:title" content="{{ cond $home site.Title .Title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
@@ -46,7 +49,7 @@
 {{- $wade := dict "@type" "Person" "name" "Wade Kaiser" "url" site.Home.Permalink "sameAs" (slice site.Params.github) }}
 {{- if $home }}
 <script type="application/ld+json">{{ merge (dict "@context" "https://schema.org") $wade | jsonify | safeJS }}</script>
-{{- else if and .IsPage (eq .Type "writing") }}
-<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "description" $description "url" .Permalink "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "image" ("share.png" | absURL) "author" $wade | jsonify | safeJS }}</script>
+{{- else if and .IsPage (in (slice "writing" "blog") .Type) }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" (cond (eq .Type "blog") "BlogPosting" "Article") "headline" .Title "description" $description "url" .Permalink "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "image" ("share.png" | absURL) "author" $wade | jsonify | safeJS }}</script>
 {{- end }}
 {{- end }}

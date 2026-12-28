@@ -42,7 +42,7 @@ a:hover { text-decoration-thickness: 3px; }
 /* Lists */
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding: var(--space-row) 0; border-top: var(--rule) solid var(--hairline); }
 .row > div { flex: 1 1 280px; min-width: 0; }
-.row h2 { font-size: calc(23rem / 16); line-height: 1.25; }
+.row h2, .timeline h2 { font-size: calc(23rem / 16); line-height: 1.25; }
 .row p { margin-top: 4px; max-width: 60ch; }
 .thumb { flex: 0 0 132px; display: block; width: 132px; border: var(--rule) solid var(--frame); background: var(--figure-ground); }
 .links, .timeline, .steps { list-style: none; margin: 0; padding: 0; }
