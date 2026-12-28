@@ -46,6 +46,8 @@ The details at the top:
 
 A write-up is a folder in `content/writing/`, such as `how-a-triangle-gets-filled/`, with `index.md` and everything it uses. Its sections are The problem, How it works, What I decided and What I'd change. A short one can drop some.
 
+A demo is a folder in `content/demos/`, such as `shading-with-dots/`. It has at least one live figure, and the thinking behind it in words. Say what it was made for. Try plain canvas first. If a demo can't do without a library such as Three.js, put the library's file in that demo's folder, so only that page loads it.
+
 | To get | Write |
 |---|---|
 | A picture | `![What it shows](name.png)`. Add `name-night.png` for one that changes in dark mode |
@@ -57,7 +59,7 @@ A write-up is a folder in `content/writing/`, such as `how-a-triangle-gets-fille
 | A link to a page here | From the top of the site: `[About](/about/)` |
 | A small drawing in lists | `thumb.svg` in the folder, using the classes `f-ink`, `f-signal` and `f-extra`. Optional |
 
-After making or changing a live figure, run `npm run stills`. It takes the pictures shown before the script loads.
+After making or changing a live figure, run `npm run stills`. It takes the pictures shown before the script loads. For a demo, run the `test-demos` skill as well.
 
 `content/writing/sample-write-up/` has one of each. It's a draft, so it stays off the site. `hugo server -D` shows it.
 

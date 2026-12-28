@@ -12,7 +12,8 @@
 //   label   what the canvas is, for someone who can't see it
 //   help    how to use it, by pointer and by keyboard. It's added after the caption
 //   start(canvas, kit)   sets it up, and returns { draw } or { draw, reset }
-// The kit has color(name), dots(canvas, tone) and say(words), which updates the line under the figure.
+// The kit has color(name), dots(canvas, tone), say(words), which updates the line under the figure,
+// and slider(settings, draw), for a figure that has one thing to change.
 // Nothing is drawn unless someone touches the figure, its size changes, or light turns to dark.
 
 const BAYER = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
@@ -42,6 +43,41 @@ function dots(canvas, tone) {
   g.putImageData(image, 0, 0);
 }
 
+// One value from 0 to `max`, changed by moving across the figure or with the arrow keys, Home and End.
+// words(at) is what the line under the figure says about it. Read the value from `.at`.
+function slider(canvas, say, { max, at, step = 1, words }, draw) {
+  const first = at;
+  let frame = 0;
+  const slide = {
+    at,
+    move(to) {
+      slide.at = Math.max(0, Math.min(max, Math.round(to / step) * step));
+      canvas.setAttribute('aria-valuenow', slide.at);
+      say(words(slide.at));
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; draw(); });
+    },
+    reset() { slide.move(first); say(''); },
+  };
+  const follow = (e) => {
+    const r = canvas.getBoundingClientRect();
+    slide.move((e.clientX - r.left) / r.width * max);
+  };
+  canvas.style.touchAction = 'pan-y'; // a finger moving up or down still scrolls the page
+  canvas.setAttribute('role', 'slider');
+  canvas.setAttribute('aria-valuemin', 0);
+  canvas.setAttribute('aria-valuemax', max);
+  canvas.setAttribute('aria-valuenow', at);
+  canvas.addEventListener('pointermove', follow);
+  canvas.addEventListener('click', follow); // a tap doesn't move
+  canvas.addEventListener('keydown', (e) => {
+    const to = { ArrowLeft: slide.at - step, ArrowDown: slide.at - step, ArrowRight: slide.at + step, ArrowUp: slide.at + step, Home: 0, End: max }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    slide.move(to);
+  });
+  return slide;
+}
+
 class LiveFigure extends HTMLElement {
   connectedCallback() {
     if (this.waiting) return;
@@ -65,7 +101,8 @@ class LiveFigure extends HTMLElement {
     canvas.tabIndex = 0;
     const words = document.createElement('span');
     words.setAttribute('aria-live', 'polite');
-    const live = script.start(canvas, { color, dots, say: (text) => { words.textContent = ' ' + text; } });
+    const say = (text) => { words.textContent = ' ' + text; };
+    const live = script.start(canvas, { color, dots, say, slider: (settings, draw) => slider(canvas, say, settings, draw) });
 
     still.replaceWith(canvas);
     caption.append(' ' + script.help, words);
