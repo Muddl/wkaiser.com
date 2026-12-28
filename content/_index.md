@@ -3,7 +3,7 @@ title: Wade Kaiser
 description: I’m Wade Kaiser, a software engineer in the Atlanta area. These are some of the things I’ve made.
 heading: I solve problems, mostly with software.
 projects:
-  - name: go_toy_renderer
+  - name: Go renderer
     line: I wanted to understand 3D graphics from first principles, so I wrote a small renderer in Go. It began on the CPU and can now use the graphics card too.
     kind: Graphics
     link: https://github.com/Muddl/go_toy_renderer
@@ -15,8 +15,8 @@ projects:
     line: A quiet place to play a few puzzles a day, with no accounts and no tracking. It started as a Christmas present for my mom.
     kind: Games
     link: https://puzzles.wkaiser.com
-  - name: Riot API MCP server
-    line: Lets an AI model look up League of Legends and Teamfight Tactics data. The build fails if one part of the code reaches into another it shouldn’t.
+  - name: Riot API servers
+    line: These let an AI model look up League of Legends and Teamfight Tactics data. The build fails if one part of the code reaches into another it shouldn’t.
     kind: Tool
     link: https://github.com/Muddl/riot-api-mcp-server
 ---
