@@ -1,0 +1,9 @@
+{{ define "main" }}
+<main class="writeup">
+  <div class="title-block">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </div>
+  {{ partial "sections.html" . }}
+</main>
+{{ end }}

@@ -1,0 +1,52 @@
+{{- $home := .IsHome }}
+{{- $lost := eq .Kind "404" }}
+{{- $title := cond $home site.Title (printf "%s, %s" .Title site.Title) }}
+{{- $description := .Description | default site.Params.description }}
+{{- $people := eq .Params.audience "people" }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- /* Only this site's own files may load. The local preview also needs its reload connection. */}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self';{{ if hugo.IsServer }} connect-src 'self' ws:;{{ end }} base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+{{- $robots := slice }}
+{{- if or $lost site.Params.placeholder }}{{ $robots = $robots | append "noindex" }}{{ end }}
+{{- if $people }}{{ $robots = $robots | append "nosnippet" }}{{ end }}
+{{- with $robots }}
+<meta name="robots" content="{{ delimit . ", " }}">
+{{- end }}
+{{- $tokens := resources.Get "css/tokens.css" | resources.ExecuteAsTemplate "css/tokens.css" . }}
+{{- $css := slice $tokens (resources.Get "css/site.css") | resources.Concat "css/site-all.css" | fingerprint }}
+<link rel="preload" href="{{ "fonts/Besley-600.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/LibreFranklin-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- if strings.Contains .Content "<live-figure" }}
+{{- $js := resources.Get "js/live-figure.js" | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}
+<link rel="icon" href="{{ "icon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "icon-96.png" | relURL }}" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+{{- if not $lost }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- with partial "markdown-copy.html" . }}
+<link rel="alternate" type="text/markdown" href="{{ . }}">
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ cond (eq .Type "writing") (cond .IsPage "article" "website") "website" }}">
+<meta property="og:title" content="{{ cond $home site.Title .Title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ "share.png" | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Wade Kaiser above a cone, a sphere and a box drawn in dots">
+<meta name="twitter:card" content="summary_large_image">
+{{- $wade := dict "@type" "Person" "name" "Wade Kaiser" "url" site.Home.Permalink "sameAs" (slice site.Params.github) }}
+{{- if $home }}
+<script type="application/ld+json">{{ merge (dict "@context" "https://schema.org") $wade | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Type "writing") }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "description" $description "url" .Permalink "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "image" ("share.png" | absURL) "author" $wade | jsonify | safeJS }}</script>
+{{- end }}
+{{- end }}

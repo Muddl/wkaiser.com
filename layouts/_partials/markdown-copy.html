@@ -1,0 +1,11 @@
+{{- /* Publishes the page's markdown beside it and returns its address.
+       A page marked `audience: people` gets none. */}}
+{{- $url := "" }}
+{{- if ne .Params.audience "people" }}
+  {{- $path := printf "%sindex.md" (strings.TrimPrefix site.Home.RelPermalink .RelPermalink) }}
+  {{- $text := printf "# %s\n\n%s\n\n%s" .Title .Description .RawContent }}
+  {{- $copy := resources.FromString $path $text }}
+  {{- $copy.Publish }}
+  {{- $url = $copy.Permalink }}
+{{- end }}
+{{- return $url }}

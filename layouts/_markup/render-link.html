@@ -1,0 +1,15 @@
+{{- /* Links between pages are written from the top of the site, as in /about/ or /llms.txt. */}}
+{{- $url := .Destination }}
+{{- if and (strings.HasPrefix $url "/") (path.Ext $url) }}
+  {{- $url = strings.TrimPrefix "/" $url | relURL }}
+{{- else if strings.HasPrefix $url "/" }}
+  {{- $parts := split $url "#" }}
+  {{- with site.GetPage (index $parts 0) }}
+    {{- $url = .RelPermalink }}
+    {{- with index $parts 1 }}{{ $url = printf "%s#%s" $url . }}{{ end }}
+  {{- else }}
+    {{- errorf "%s: there is no page at %q" $.Position $.Destination }}
+  {{- end }}
+{{- end -}}
+<a href="{{ $url | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /* */ -}}

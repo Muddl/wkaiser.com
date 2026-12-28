@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- $html := partial "figures.html" .Content }}
+{{- $live := `(?s)<live-figure.*?</live-figure>` }}
+{{- $parts := split (replaceRE `<h2` "\x00<h2" (replaceRE $live "" $html)) "\x00" }}
+<main class="home">
+  <section class="intro">
+    <div>
+      <h1>{{ .Params.heading }}</h1>
+      {{ index $parts 0 | safeHTML }}
+    </div>
+    {{ delimit (findRE $live $html 1) "" | safeHTML }}
+  </section>
+  <section>
+    <h2>Things I’ve made</h2>
+    {{- range .Params.projects }}
+    {{- $row := dict "name" .name "line" .line "kind" .kind "level" 3 }}
+    {{- with .page }}{{ $row = merge $row (dict "page" (site.GetPage .)) }}{{ end }}
+    {{ partial "row.html" $row }}
+    {{- end }}
+  </section>
+  <div class="columns">
+    <section>
+      <h2>Writing</h2>
+      <ul class="links">
+        {{- range first 5 (where site.RegularPages "Section" "writing") }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- range after 1 $parts }}
+    <section>
+      {{ . | safeHTML }}
+    </section>
+    {{- end }}
+  </div>
+</main>
+{{ end }}

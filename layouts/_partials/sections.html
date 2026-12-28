@@ -1,0 +1,13 @@
+{{- /* Splits a page at its headings. Side notes move beside the section they were written in. */}}
+{{- $html := partial "figures.html" .Content }}
+{{- $aside := `(?s)<aside>.*?</aside>` }}
+{{- range split (replaceRE `<h2` "\x00<h2" $html) "\x00" }}
+  {{- with strings.TrimSpace . }}
+<section class="section">
+<div class="text">
+{{ replaceRE $aside "" . | safeHTML }}
+</div>
+{{ delimit (findRE $aside .) "\n" | replaceRE `</aside>\s*<aside>` "" | safeHTML }}
+</section>
+  {{- end }}
+{{- end }}

@@ -1,0 +1,116 @@
+/* Follows the design language: https://claude.ai/artifact/4wYJzGzEAPUqJf5KVEgim2
+   Colors come only from the tokens. Plain HTML elements carry most of the look,
+   so markdown output needs no classes. */
+:root {
+  --gutter: max(clamp(18px, 6vw, 88px), calc((100% - var(--measure-page)) / 2));
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 calc(17.5rem / 16)/1.58 var(--font-text); }
+
+/* Words */
+h1, h2, h3, .site-name { margin: 0; font-family: var(--font-title); font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; }
+h1 { font-size: clamp(calc(36rem / 16), 4.3vw, calc(54rem / 16)); line-height: 1.1; }
+h2 { font-size: calc(28rem / 16); line-height: 1.2; }
+h3 { font-size: calc(23rem / 16); line-height: 1.25; }
+p { margin: 0; }
+.quiet, figcaption, aside { color: var(--ink-quiet); }
+figcaption, aside, .site-footer { font-size: calc(15rem / 16); line-height: 1.5; }
+a { color: var(--signal); text-underline-offset: .17em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: var(--focus-width) solid var(--signal); outline-offset: 3px; }
+
+/* Page frame */
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 40px; padding: var(--space-row) var(--gutter); border-bottom: var(--rule) solid var(--ink); }
+.site-name { font-size: calc(23rem / 16); color: var(--ink); text-decoration: none; padding: 6px 0; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 clamp(12px, 2.4vw, 24px); font-size: calc(17rem / 16); }
+.site-header nav a { padding: 10px 0; }
+.site-header nav a[aria-current] { color: var(--ink); text-decoration-thickness: 3px; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 40px; padding: 26px var(--gutter) 36px; border-top: var(--rule) solid var(--ink); }
+.home { display: flex; flex-direction: column; gap: var(--space-block); padding: clamp(36px, 5vw, 68px) var(--gutter) 64px; }
+.home h2 { font-size: calc(30rem / 16); margin-bottom: 14px; }
+.writeup { display: flex; flex-direction: column; gap: var(--space-section); padding: 52px max(clamp(18px, 6vw, 88px), calc((100% - var(--measure-writeup)) / 2)) 72px; }
+.columns { display: flex; flex-wrap: wrap; gap: 40px 72px; }
+.columns > * { flex: 1 1 320px; min-width: 0; }
+
+/* Home intro */
+.intro { display: flex; flex-wrap: wrap; align-items: center; gap: 36px clamp(32px, 5vw, 72px); }
+.intro > div { flex: 6 1 420px; min-width: 0; }
+.intro > live-figure { flex: 5 1 340px; min-width: 0; }
+.intro figure { margin: 0; }
+.intro > div p { margin-top: 18px; font-size: calc(21rem / 16); line-height: 1.5; max-width: 50ch; }
+
+/* Lists */
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; padding: var(--space-row) 0; border-top: var(--rule) solid var(--hairline); }
+.row > div { flex: 1 1 280px; min-width: 0; }
+.row h2 { font-size: calc(23rem / 16); line-height: 1.25; }
+.row p { margin-top: 4px; max-width: 60ch; }
+.thumb { flex: 0 0 132px; display: block; width: 132px; border: var(--rule) solid var(--frame); background: var(--figure-ground); }
+.links, .timeline, .steps { list-style: none; margin: 0; padding: 0; }
+.links li { padding: 8px 0; }
+.timeline li { display: flex; flex-wrap: wrap; gap: 2px 32px; padding: var(--space-row) 0; border-top: var(--rule) solid var(--hairline); }
+.timeline .when { flex: 0 0 8.5em; color: var(--ink-quiet); font-size: calc(15rem / 16); line-height: calc(29rem / 16); }
+.timeline div { flex: 1 1 260px; min-width: 0; }
+.timeline p { margin-top: 4px; max-width: 60ch; }
+
+.home h2 + p, .home p + p { margin-top: var(--space-paragraph); }
+.home .intro h1 + p { margin-top: 18px; }
+
+/* Write-up */
+.title-block { max-width: 760px; }
+.title-block p { margin-top: 16px; font-size: calc(22rem / 16); line-height: 1.45; }
+.section { display: flex; flex-wrap: wrap; gap: 10px 56px; }
+.text { flex: 999 1 440px; min-width: 0; max-width: var(--measure-text); display: flex; flex-direction: column; gap: var(--space-paragraph); }
+.section aside { flex: 1 1 210px; min-width: 0; padding-top: 5px; }
+.text h2 { margin-top: 16px; }
+.text h3 { margin-top: 8px; }
+.text ul, .text ol:not(.steps) { margin: 0; padding-left: 1.3em; }
+.text .timeline { padding: 0; }
+.section aside p + p { margin-top: 10px; }
+
+/* Pictures. Everything inside .picture gets the same frame. */
+figure { margin: 6px 0; }
+figcaption { padding-top: 10px; }
+.picture, video { display: block; width: 100%; height: auto; border: var(--rule) solid var(--frame); background: var(--panel); }
+live-figure { display: block; }
+.control { font: 400 calc(15rem / 16)/1.5 var(--font-text); min-height: 44px; padding: 0 16px; color: var(--ink); background: var(--panel); border: var(--rule) solid var(--ink); border-radius: var(--corner); cursor: pointer; }
+.control:hover { background: var(--ink); color: var(--panel); }
+.under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; padding-top: 10px; }
+.under figcaption { padding: 0; flex: 1 1 260px; }
+
+/* A chain of steps is a real list, so it wraps on phones and reads aloud in order. */
+.steps { display: flex; max-width: 580px; gap: 42px; text-align: center; line-height: 1.3; font-size: calc(17rem / 16); }
+.steps li { position: relative; flex: 1 1 0; min-height: 60px; padding: 8px 10px; display: grid; place-items: center; background: var(--panel); border: 1.5px solid var(--frame); }
+.steps li + li::before { content: ""; position: absolute; right: calc(100% + 12px); top: 50%; width: 26px; height: 2px; margin-top: -1px; background: var(--frame); }
+.steps li + li::after { content: ""; position: absolute; right: calc(100% + 3px); top: 50%; margin-top: -6px; border: solid transparent; border-width: 6px 0 6px 12px; border-left-color: var(--frame); }
+.steps li:has(> strong) { background: var(--signal); color: var(--panel); }
+.steps strong { font-weight: 400; }
+@media (max-width: 520px) {
+  .steps { flex-direction: column; gap: 34px; }
+  .steps li + li::before { right: auto; left: 50%; top: auto; bottom: calc(100% + 12px); width: 2px; height: 18px; margin: 0 0 0 -1px; }
+  .steps li + li::after { right: auto; left: 50%; top: auto; bottom: calc(100% + 3px); margin: 0 0 0 -6px; border: solid transparent; border-width: 12px 6px 0; border-top-color: var(--frame); }
+}
+
+/* Code and tables scroll inside themselves. The page never scrolls sideways. */
+pre { margin: 0; max-width: var(--measure-text); padding: 18px 20px; overflow-x: auto; background: var(--panel); border: var(--rule) solid var(--frame); font: 400 calc(15rem / 16)/1.6 var(--font-code); }
+code { font-family: var(--font-code); }
+:not(pre) > code { font-size: .9em; }
+.table { max-width: var(--measure-text); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 10px 20px 10px 0; border-bottom: var(--rule) solid var(--hairline); }
+thead th { border-bottom-color: var(--ink); }
+th { font-weight: 700; }
+tbody th { font-weight: 400; }
+.num { text-align: right; padding-left: 20px; font-variant-numeric: tabular-nums; }
+:is(th, td):last-child { padding-right: 0; }
+
+/* Figure colors, for drawings written as inline SVG. */
+.f-ink { fill: var(--ink); } .f-signal { fill: var(--signal); } .f-extra { fill: var(--extra); } .f-panel { fill: var(--panel); }
+
+/* Printed, a page is its words and pictures. */
+@media print {
+  .site-header nav, .site-footer, .control { display: none; }
+  .site-header, .writeup, .home { padding-left: 0; padding-right: 0; }
+  body { background: none; }
+  h2, h3 { break-after: avoid; }
+  figure, .timeline li { break-inside: avoid; }
+}
