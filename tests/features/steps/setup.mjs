@@ -3,7 +3,11 @@ import { test as bdd, createBdd } from 'playwright-bdd';
 import { expect } from '@playwright/test';
 
 export const test = bdd.extend({
-  kept: async ({}, use) => { await use({}); }, // eslint-disable-line no-empty-pattern
+  kept: async ({}, use) => { // eslint-disable-line no-empty-pattern
+    const kept = {};
+    await use(kept);
+    kept.server?.close(); // a copy of the site that a line started
+  },
 });
 export const { Given, When, Then } = createBdd(test);
 

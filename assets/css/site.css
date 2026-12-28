@@ -44,6 +44,8 @@ a:hover { text-decoration-thickness: 3px; }
 .row > div { flex: 1 1 280px; min-width: 0; }
 .row h2 { font-size: calc(23rem / 16); line-height: 1.25; }
 .row p { margin-top: 4px; max-width: 60ch; }
+.elsewhere { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; margin: 4px 0 0; padding: 0; font-size: calc(15rem / 16); line-height: 1.5; }
+.elsewhere li { padding: 4px 0; }
 .thumb { flex: 0 0 132px; display: block; width: 132px; border: var(--rule) solid var(--frame); background: var(--figure-ground); }
 .links, .timeline, .steps { list-style: none; margin: 0; padding: 0; }
 .links li { padding: 8px 0; }

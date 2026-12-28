@@ -1,0 +1,18 @@
+{{ define "main" }}
+<main class="writeup">
+  <div class="title-block">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </div>
+  {{- with .Content }}
+  <div class="text">
+    {{ . }}
+  </div>
+  {{- end }}
+  <div>
+    {{- range partial "projects.html" . }}
+    {{ partial "row.html" (merge . (dict "level" 2)) }}
+    {{- end }}
+  </div>
+</main>
+{{ end }}

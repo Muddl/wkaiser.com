@@ -1,0 +1,10 @@
+{{- /* The same list as markdown, for the copy that agents read. */}}
+{{- $lines := slice }}
+{{- range . }}
+  {{- $name := .name }}
+  {{- with .page }}{{ $name = printf "[%s](%s)" $name .Permalink }}{{ end }}
+  {{- $links := slice }}
+  {{- range .links }}{{ $links = $links | append (printf "[%s](%s)" (partial "address-name.html" .) .) }}{{ end }}
+  {{- $lines = $lines | append (printf "- **%s** (%s). %s %s" $name .kind .line (delimit $links ", ")) }}
+{{- end }}
+{{- return printf "%s\n" (delimit $lines "\n") }}

@@ -1,0 +1,16 @@
+{{- /* The list in content/projects.md, checked. Takes that page. Each project's `page` becomes the page itself. */}}
+{{- $file := .File.Path }}
+{{- $projects := slice }}
+{{- range .Params.projects }}
+  {{- $project := . }}
+  {{- range slice "name" "line" "kind" "links" }}
+    {{- if not (index $project .) }}{{ errorf "%s: the project %q is missing %q" $file $project.name . }}{{ end }}
+  {{- end }}
+  {{- with .page }}
+    {{- $page := site.GetPage . }}
+    {{- if not $page }}{{ errorf "%s: the project %q links to %q, and there is no such page" $file $project.name . }}{{ end }}
+    {{- $project = merge $project (dict "page" $page) }}
+  {{- end }}
+  {{- $projects = $projects | append $project }}
+{{- end }}
+{{- return $projects }}

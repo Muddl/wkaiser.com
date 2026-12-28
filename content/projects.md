@@ -1,0 +1,50 @@
+---
+title: Projects
+description: Things I’ve made, starting with the ones I’d show you first.
+layout: projects
+menus:
+  main:
+    weight: 1
+# The first one is worth reading first. The timeline sorts them by date.
+# `page` is optional: a page on this site to read about it, such as /writing/name.
+projects:
+  - name: Go renderer
+    line: I wanted to understand 3D graphics from first principles, so I wrote a small renderer in Go. It began on the CPU and can now use the graphics card too.
+    kind: Graphics
+    links:
+      - https://github.com/Muddl/go_toy_renderer
+  - name: Thyme & Place
+    line: Estimates what’s in season where you live, using monthly climate averages for 1991 to 2020. I check the estimates against published seasonal guides. It hasn’t launched yet.
+    kind: Web app
+    links:
+      - https://github.com/Muddl/thymeandplace
+  - name: Puzzle Nook
+    line: A quiet place to play a few puzzles a day, with no accounts and no tracking. It started as a Christmas present for my mom.
+    kind: Games
+    links:
+      - https://puzzles.wkaiser.com
+      - https://github.com/Muddl/puzzle-nook
+  - name: Riot API servers
+    line: Lets an AI model look up League of Legends and Teamfight Tactics data. The build fails if one part of the code reaches into another it shouldn’t.
+    kind: Tool
+    links:
+      - https://github.com/Muddl/riot-api-mcp-server
+  - name: Ray tracers
+    line: Two small renderers that follow rays of light through a scene. I wrote them by working through Peter Shirley’s first two ray tracing books.
+    kind: Graphics
+    links:
+      - https://github.com/Muddl/raytracing-in-weekend
+      - https://github.com/Muddl/raytracing-next-weekend
+  - name: Just Compiler
+    line: An unfinished compiler for Julia, written in Rust for a class. Parsing mostly works, but it can’t run a program yet. I ported it from a project called first-step-rust.
+    kind: Class project
+    links:
+      - https://github.com/Muddl/just-compiler
+      - https://github.com/pku-minic/first-step-rust
+  - name: This site
+    line: My portfolio, kept as plain markdown files, so the words are still mine if I move it or take it down.
+    kind: Website
+    page: /colophon
+    links:
+      - https://github.com/Muddl/wkaiser.com
+---
