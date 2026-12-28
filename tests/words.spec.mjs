@@ -71,6 +71,7 @@ for (const path of pages) {
     const skipped = built('robots.txt').split('\n').includes(`Disallow: ${path}`);
     expect({ copy: has(`${path}index.md`), linked: await page.locator('link[type="text/markdown"]').count(), snippet: !robots.includes('nosnippet'), skipped })
       .toEqual({ copy: !people, linked: people ? 0 : 1, snippet: !people, skipped: people });
+    if (path === '/blog/') return; // llms.txt has the posts, not the page that lists them
     if (people) expect(listed).toBe(false);
     else if (!['/', '/writing/', '/demos/'].includes(path)) expect(listed).toBe(true);
   });
@@ -80,12 +81,12 @@ test('structured data is valid and agrees with the page', async ({ page }) => {
   for (const path of pages) {
     await page.goto(path);
     const found = page.locator('script[type="application/ld+json"]');
-    const article = path.startsWith('/writing/') && path !== '/writing/';
+    const kind = path.match(/^\/(writing|blog)\/./)?.[1], article = Boolean(kind);
     await expect(found).toHaveCount(path === '/' || article ? 1 : 0);
     if (!(await found.count())) continue;
     const data = JSON.parse(await found.textContent());
     expect(data['@context']).toBe('https://schema.org');
-    expect(data['@type']).toBe(article ? 'Article' : 'Person');
+    expect(data['@type']).toBe({ writing: 'Article', blog: 'BlogPosting' }[kind] ?? 'Person');
     expect(data.url).toBe(SITE + path);
     if (article) {
       expect(data.headline).toBe(await page.locator('h1').textContent());

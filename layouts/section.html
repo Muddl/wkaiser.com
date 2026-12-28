@@ -9,5 +9,15 @@
     {{ partial "row.html" (dict "name" .LinkTitle "line" .Description "kind" "" "level" 2 "page" .) }}
     {{- end }}
   </div>
+  {{- if eq .Section "writing" }}{{ with first 5 (where site.RegularPages "Section" "blog") }}
+  <section>
+    <h2>From the blog</h2>
+    <ul class="links">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}{{ end }}
 </main>
 {{ end }}

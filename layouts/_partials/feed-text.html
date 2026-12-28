@@ -1,0 +1,11 @@
+{{- /* A post as a feed reader needs it: plain pictures, and full addresses, because a feed is read away from the site. */}}
+{{- $home := urls.Parse site.Home.Permalink }}
+{{- $root := printf "%s://%s" $home.Scheme $home.Host }}
+{{- $html := partial "figures.html" .Content }}
+{{- $html = $html | replaceRE `</?live-figure[^>]*>` "" }}
+{{- /* The reader's own colors are unknown, so everyone gets the picture for day. */}}
+{{- $html = $html | replaceRE `(?s)<picture><source [^>]*>(.*?)</picture>` "$1" }}
+{{- $html = $html | replaceRE ` (href|src|poster)="([^"/#:]+)"` (printf ` $1="%s$2"` .Permalink) }}
+{{- $html = $html | replaceRE ` (href|src|poster)="(#[^"]*)"` (printf ` $1="%s$2"` .Permalink) }}
+{{- $html = $html | replaceRE ` (href|src|poster)="(/[^"]*)"` (printf ` $1="%s$2"` $root) }}
+{{- return $html }}

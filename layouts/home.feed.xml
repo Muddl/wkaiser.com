@@ -1,0 +1,25 @@
+{{- /* The blog's RSS feed, with whole posts. A page marked `audience: people` only gets its title and a link:
+       a feed is a file any AI can read, and it can't be asked to skip part of it. */ -}}
+<?xml version="1.0" encoding="utf-8"?>
+{{- $blog := site.GetPage "/blog" }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+<title>{{ site.Title | transform.XMLEscape }}</title>
+<link>{{ $blog.Permalink }}</link>
+<description>{{ $blog.Description | transform.XMLEscape }}</description>
+<language>{{ site.Language.Locale }}</language>
+<atom:link href="{{ (.OutputFormats.Get "feed").Permalink }}" rel="self" type="application/rss+xml"/>
+{{- range $blog.RegularPages }}
+<item>
+<title>{{ .Title | transform.XMLEscape }}</title>
+<link>{{ .Permalink }}</link>
+<guid isPermaLink="true">{{ .Permalink }}</guid>
+<pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+{{- if ne .Params.audience "people" }}
+<description>{{ .Description | transform.XMLEscape }}</description>
+<content:encoded>{{ partial "feed-text.html" . | transform.XMLEscape }}</content:encoded>
+{{- end }}
+</item>
+{{- end }}
+</channel>
+</rss>

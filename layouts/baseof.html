@@ -15,6 +15,8 @@
 </header>
 {{ block "main" . }}{{ end }}
 <footer class="site-footer">
+  <span><a href="{{ (site.GetPage "/blog").RelPermalink }}">Blog</a></span>
+  <span><a href="{{ (site.Home.OutputFormats.Get "feed").RelPermalink }}">RSS feed</a></span>
   <span><a href="{{ site.Params.github }}">GitHub</a></span>
   <span><a href="{{ site.Params.linkedin }}">LinkedIn</a></span>
   <span><a href="{{ (site.GetPage "/colophon").RelPermalink }}">How this site is made</a></span>

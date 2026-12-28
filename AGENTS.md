@@ -40,9 +40,11 @@ The details at the top:
 | Line | What it does |
 |---|---|
 | `title`, `description` | Needed on every page. The description is the sentence under the title, in search results and in `llms.txt` |
-| `date` | On write-ups. The newest comes first |
+| `date` | On write-ups and blog posts. The newest comes first. A page with a future date stays off the site until the first publish after that date |
 | `audience: people` | Asks AI to leave the page alone: no markdown copy, not in `llms.txt`, AI crawlers turned away in `robots.txt`, and no preview text in Google. It's a request, not a lock, and the markdown is still public here. **Ask Wade about this for every new page** |
 | `draft: true` | Keeps a page off the site. It's still public in the repository. The Writing page is a draft too: take the line out of `content/writing/_index.md` along with the first write-up, and Writing joins the menu |
+
+A blog post is a folder in `content/blog/`, and takes the same markdown as a write-up without its four sections. The site adds its date beside the first section. The newest posts are also listed on the Writing page. The feed, `/feed.xml`, has whole posts. One with `audience: people` gives only its title and a link, because an AI can't be asked to skip part of a file.
 
 A write-up is a folder in `content/writing/`, such as `how-a-triangle-gets-filled/`, with `index.md` and everything it uses. Its sections are The problem, How it works, What I decided and What I'd change. A short one can drop some.
 
@@ -82,6 +84,7 @@ There's no CV page until Wade shares what goes in it. It would be `content/cv.md
 - **The site has to work from a folder too,** so it can be moved or previewed anywhere. In templates use `relURL` or `.RelPermalink`, never a plain `/`.
 - **Inline styles and scripts are blocked** by the security policy, `style="..."` included. A script can still set `element.style`.
 - **A crawler named in `robots.txt` ignores the rules for everyone else.** A new rule for everyone has to be repeated in the AI group.
+- **`/feed.xml` can't move.** Feed readers keep the address they were given.
 - **`security.txt` runs out.** Its date has to be less than a year away. The weekly job fails 45 days before.
 - **GitHub reads `dependabot.yml` and the weekly jobs from `main`.** A change to them does nothing until it's released.
 - **Hugo's version is in `.hugo-version`, with its checksum.** A weekly job opens a pull request when there's a newer one. Its checks wait until Wade presses "Approve workflows to run". Never go below 0.173.0, which fixed a security problem.

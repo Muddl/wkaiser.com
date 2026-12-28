@@ -38,8 +38,13 @@ mediaType = "text/plain"
 baseName = "llms"
 isPlainText = true
 
+[outputFormats.feed] # RSS, at /feed.xml. Don't move it: feed readers keep the address.
+mediaType = "application/rss+xml"
+baseName = "feed"
+isPlainText = true
+
 [outputs]
-home = ["html", "llms"]
+home = ["html", "llms", "feed"]
 
 [markup.goldmark.parser]
 wrapStandAloneImageWithinParagraph = false # so a picture can become a <figure>
