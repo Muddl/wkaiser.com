@@ -219,7 +219,7 @@ Then('every picture and clip loads', async ({ page }) => {
 Then('every link goes to a full address that works', async ({ page, kept }) => {
   const links = await page.locator('main a').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
   expect(links).toEqual([`${SITE}/about/`, 'https://example.com/', `${SITE}/blog/every-kind-of-block/#a-second-heading`, `${SITE}/blog/every-kind-of-block/clip.mp4`]);
-  for (const link of links.filter((l) => l.startsWith(SITE))) expect((await page.request.get(link.replace(SITE, kept.blog.url))).status(), link).toBe(200);
+  for (const link of links.filter((l) => new URL(l).origin === SITE)) expect((await page.request.get(link.replace(SITE, kept.blog.url))).status(), link).toBe(200);
 });
 Then('the live figure is a picture with its caption', async ({ page }) => {
   const figure = page.locator('figure', { hasText: 'A live figure, with one picture for day and one for night.' });
