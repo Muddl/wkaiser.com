@@ -48,6 +48,6 @@ The ball and the site’s other shaded pictures use sixty-four numbers instead o
 
 ## What it costs
 
-Up close you can see the grid, and faint detail smaller than a few dots can get lost. Another method, error diffusion, avoids the grid. Filling or emptying a dot makes it a little too strong or too weak, and the difference is passed on to its neighbors. But then each dot depends on the ones before it, and one small change can ripple across the picture.
+Up close you can see the grid, and faint detail smaller than a few dots can get lost. Another method, error diffusion, avoids the grid. A dot rarely matches its shade exactly, so the difference is passed on to its neighbors. But then each dot depends on the ones before it, and one small change can ripple across the picture.
 
 With numbers, each dot is worked out alone. When the light moves in [the picture on the home page](/), a dot can only change if its own shade does.
