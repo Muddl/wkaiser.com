@@ -14,11 +14,11 @@ npm test
 
 They cover links, headings, captions, share previews, structured data, crawlers and pages for people, color contrast, five screen widths, light and dark, and pages without scripts. `CHROMIUM=/path/to/chromium` uses a browser you already have.
 
-If one fails, fix the page. After a fix, run only what failed: `npx playwright test -g "its name"` after `npm run build && npx bddgen`. A change in what a visitor can do needs a scenario in `tests/features/`.
+If one fails, fix the page. After a fix, run only what failed: `npx playwright test -g "its name"` after `npm run build:drafts && npx bddgen`. A change in what a visitor can do needs a scenario in `tests/features/`.
 
 ## 2. Look at it yourself
 
-Run `hugo server` and look at each page you changed on a phone width and a wide one, in light and in dark. Answer each with yes or no, and say what you saw:
+Run `hugo server -D` and look at each page you changed on a phone width and a wide one, in light and in dark. Answer each with yes or no, and say what you saw:
 
 1. Cover the pictures. Does the page still make sense?
 2. Read only the captions. Do they tell the story by themselves?

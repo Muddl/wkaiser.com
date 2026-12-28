@@ -5,12 +5,13 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
-description = "Placeholder description. One sentence on who Wade is and what this site is for."
+description = "I’m Wade Kaiser, a software engineer in the Atlanta area. These are some of the things I’ve made."
 github = "https://github.com/Muddl"
+linkedin = "https://www.linkedin.com/in/wkaiser"
 source = "https://github.com/Muddl/wkaiser.com"
 # While this is true, every page asks search engines not to list it.
-# Set it to false once the placeholder words are gone.
-placeholder = true
+# It's false now. Set it back if placeholder words ever have to go online.
+placeholder = false
 # Asked to skip any page marked `audience: people`. New ones appear, so look at this list now and then.
 aiCrawlers = [
   "GPTBot", "OAI-SearchBot", "ChatGPT-User",
@@ -30,11 +31,7 @@ weight = 1
 [[menus.main]]
 name = "About"
 pageRef = "/about"
-weight = 2
-[[menus.main]]
-name = "CV"
-pageRef = "/cv"
-weight = 3
+weight = 8 # last, with room before it
 
 [outputFormats.llms]
 mediaType = "text/plain"

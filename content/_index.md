@@ -1,23 +1,27 @@
 ---
 title: Wade Kaiser
-description: Placeholder description. One sentence on who Wade is and what this site is for.
-heading: A first line goes here, saying what I do.
+description: I’m Wade Kaiser, a software engineer in the Atlanta area. These are some of the things I’ve made.
+heading: I solve problems, mostly with software.
 projects:
-  - name: A first project
-    line: Placeholder. One sentence on the problem it solves, with a link to its write-up.
+  - name: Go renderer
+    line: I wanted to understand 3D graphics from first principles, so I built a small renderer in Go. It began on the CPU and can now use the graphics card too.
     kind: Graphics
-    page: /writing/sample-write-up
-  - name: A second project
-    line: Placeholder. A row without a picture or a link is complete too.
+    link: https://github.com/Muddl/go_toy_renderer
+  - name: Thyme & Place
+    line: Estimates which fruit and vegetables are in season where you live, using monthly climate averages for 1991 to 2020. I check the estimates against published seasonal guides. It hasn’t launched yet.
+    kind: Web app
+    link: https://github.com/Muddl/thymeandplace
+  - name: Puzzle Nook
+    line: A quiet place to play a few puzzles a day, with no accounts and no tracking. It started as a Christmas present for my mom.
+    kind: Games
+    link: https://puzzles.wkaiser.com
+  - name: Riot API MCP servers
+    line: Two servers that let an AI model look up League of Legends and Teamfight Tactics data. If a change connects parts of the code that should stay separate, the build fails.
     kind: Tool
-  - name: A third project
-    line: Placeholder. What is worth reading first goes first, not what is newest.
-    kind: Site
+    link: https://github.com/Muddl/riot-api-mcp-server
 ---
 
-Placeholder text. Two or three sentences on who I am, what I write down here, and what it’s for.
-
-A good place to start is [the sample write-up](/writing/sample-write-up/).
+I’m Wade. I make tools, games and the odd renderer. There’s more [about me](/about/).
 
 <live-figure script="solids.js">
 
@@ -26,7 +30,3 @@ A good place to start is [the sample write-up](/writing/sample-write-up/).
 *Three solids and one light.*
 
 </live-figure>
-
-## Outside of work
-
-Placeholder text. A couple of lines about the rest of me go here, with a link to [the about page](/about/).

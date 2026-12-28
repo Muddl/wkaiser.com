@@ -19,7 +19,7 @@ If the answer to 2 is people only, say that its markdown will still be public in
 
 ## 2. Set it up
 
-- A write-up: a folder in `content/writing/` with a short name in lowercase and dashes, and `index.md` inside. `content/writing/sample-write-up/` shows every kind of block.
+- A write-up: a folder in `content/writing/` with a short name in lowercase and dashes, and `index.md` inside. `content/writing/sample-write-up/` shows every kind of block, and stays a draft. With the first real write-up, take `draft: true` out of `content/writing/_index.md`.
 - Any other page: one file in `content/`. The menu holds five links at most, so link to it from another page unless Wade wants it there.
 - A blog post: a folder in `content/blog/`, set up the same way. It needs no particular sections. `tests/samples/blog/every-kind-of-block/` shows what it can hold.
 - Fill in `title`, `description` and `date`. Add `audience: people` only if that was the answer.
@@ -33,4 +33,4 @@ If the answer to 2 is people only, say that its markdown will still be public in
 
 ## 4. Finish
 
-Run the `check-before-shipping` skill, then open a pull request that says who the page is for and lists any placeholders left.
+Run the `check-before-shipping` skill, then open a pull request into `develop` that says who the page is for and lists any placeholders left.

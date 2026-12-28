@@ -10,6 +10,7 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 400 calc(17.
 /* Words */
 h1, h2, h3, .site-name { margin: 0; font-family: var(--font-title); font-weight: 600; letter-spacing: -0.012em; text-wrap: balance; }
 h1 { font-size: clamp(calc(36rem / 16), 4.3vw, calc(54rem / 16)); line-height: 1.1; }
+@media (max-width: 520px) { h1 { text-wrap: wrap; } } /* Balancing can leave one short word alone in the middle. */
 h2 { font-size: calc(28rem / 16); line-height: 1.2; }
 h3 { font-size: calc(23rem / 16); line-height: 1.25; }
 p { margin: 0; }

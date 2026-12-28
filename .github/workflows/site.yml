@@ -1,10 +1,11 @@
-# Checks every pull request. After a merge to main, checks again and puts the site online.
-# To undo a release, revert the change on main.
+# Checks every pull request, and develop and main again after each merge. Only main goes online.
+# To undo a release, revert its merge in a hotfix/ branch.
 name: Site
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited] # edited, because changing the base branch changes the answer
   push:
-    branches: [main]
+    branches: [main, develop]
   workflow_dispatch: # to publish again by hand
 permissions:
   contents: read
@@ -19,6 +20,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the next step compares branches
+      - name: The branch fits where it's going
+        if: github.event_name == 'pull_request'
+        run: .github/check-branches.sh "$INTO" "$FROM" "$NEWEST"
+        env:
+          INTO: ${{ github.base_ref }}
+          FROM: ${{ github.head_ref }}
+          NEWEST: ${{ github.event.pull_request.head.sha }}
       - uses: ./.github/actions/hugo
       - uses: actions/setup-node@v7
         with:

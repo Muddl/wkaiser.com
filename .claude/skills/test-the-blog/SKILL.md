@@ -15,7 +15,7 @@ npm run lint
 npm test
 ```
 
-For the blog alone: `npm run build && npx bddgen && npx playwright test -g "Reading the blog|Following along by RSS"`. `blog.feature` and `feed.feature` in `tests/features/` say what each one promises.
+For the blog alone: `npm run build:drafts && npx bddgen && npx playwright test -g "Reading the blog|Following along by RSS"`. `blog.feature` and `feed.feature` in `tests/features/` say what each one promises.
 
 `CHROMIUM=/path/to/chromium` uses a browser you already have.
 
@@ -55,7 +55,7 @@ The feed reader in the pictures is a bare one made for this test. If the feed's 
 
 ## 5. Check the real posts
 
-If there are real posts, run `hugo server` and read each new one on the blog, on the Writing page and in `/feed.xml`.
+If there are real posts, run `hugo server -D` and read each new one on the blog, on the Writing page and in `/feed.xml`.
 
 ## 6. Report
 

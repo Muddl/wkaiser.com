@@ -3,8 +3,6 @@ title: How this site is made
 description: What the site runs on, and what it knows about you.
 ---
 
-*These are draft words. The facts are right, but I haven’t rewritten them in my own voice yet.*
-
 Every page starts as a plain markdown file. [Hugo](https://gohugo.io/) turns those files into web pages, and GitHub Pages serves them. The words and pictures are there before any script runs. [All of it is on GitHub](https://github.com/Muddl/wkaiser.com).
 
 The typefaces are Besley, Libre Franklin and IBM Plex Mono. All three are free and open, and they load from this site.
@@ -15,4 +13,4 @@ This site sets no cookies, runs no analytics and loads nothing from another comp
 
 ## For agents
 
-Most pages have a markdown copy at the same address with `index.md` on the end. [The list is in llms.txt](/llms.txt). A page I’d rather keep for people isn’t on it, and asks AI crawlers to pass it by.
+Most pages have a markdown copy at the same address with `index.md` on the end. [The list is in llms.txt](/llms.txt). If I’d rather keep a page for people, I leave it off the list and ask AI crawlers to skip it.

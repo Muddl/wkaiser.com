@@ -145,10 +145,19 @@ test('the tab icons are there at the right sizes', () => {
   expect(existsSync('public/icon.svg')).toBe(true);
 });
 
+// The other checks also see drafts, so they're ready when Wade publishes them. This one builds what goes online.
+test('what goes online has no placeholder words, and a Writing page only when there is writing', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'online-'));
+  execFileSync('hugo', ['--quiet', '--panicOnWarning', '--destination', folder]);
+  for (const file of globSync(`${folder}/**/*.{html,md,txt}`)) expect(readFileSync(file, 'utf8'), file).not.toMatch(/placeholder|lorem ipsum/i);
+  const writeUps = globSync(`${folder}/writing/*/index.html`).length;
+  expect(existsSync(join(folder, 'writing/index.html')), 'take "draft: true" out of content/writing/_index.md along with the first write-up').toBe(writeUps > 0);
+});
+
 // Without its domain, GitHub would serve the site from a folder: muddl.github.io/wkaiser.com/.
 test('it also works from a folder of another address', () => {
   const folder = mkdtempSync(join(tmpdir(), 'site-'));
-  execFileSync('hugo', ['--quiet', '--destination', folder, '--baseURL', 'https://example.com/folder/']);
+  execFileSync('hugo', ['--quiet', '--buildDrafts', '--destination', folder, '--baseURL', 'https://example.com/folder/']);
   expect(globSync(`${folder}/**/index.md`).length).toBe(globSync('public/**/index.md').length);
   for (const file of globSync(`${folder}/**/*.html`)) {
     const links = [...readFileSync(file, 'utf8').matchAll(/ (?:href|src|srcset|poster)="(\/[^"]*)"/g)].map((m) => m[1]);

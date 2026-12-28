@@ -13,25 +13,30 @@
   <section>
     <h2>Things I’ve made</h2>
     {{- range .Params.projects }}
-    {{- $row := dict "name" .name "line" .line "kind" .kind "level" 3 }}
+    {{- $row := dict "name" .name "line" .line "kind" .kind "link" .link "level" 3 }}
     {{- with .page }}{{ $row = merge $row (dict "page" (site.GetPage .)) }}{{ end }}
     {{ partial "row.html" $row }}
     {{- end }}
   </section>
+  {{- $writing := first 5 (where site.RegularPages "Section" "writing") }}
+  {{- if or $writing (after 1 $parts) }}
   <div class="columns">
+    {{- with $writing }}
     <section>
       <h2>Writing</h2>
       <ul class="links">
-        {{- range first 5 (where site.RegularPages "Section" "writing") }}
+        {{- range . }}
         <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
         {{- end }}
       </ul>
     </section>
+    {{- end }}
     {{- range after 1 $parts }}
     <section>
       {{ . | safeHTML }}
     </section>
     {{- end }}
   </div>
+  {{- end }}
 </main>
 {{ end }}
