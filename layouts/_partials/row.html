@@ -1,7 +1,7 @@
-{{- /* One line in a list. Takes name, line, kind, page and level (the heading level). */}}
+{{- /* One line in a list. Takes name, line, kind, page or link (an address elsewhere), and level (the heading level). */}}
 <article class="row">
   <div>
-    {{ printf "<h%d>" .level | safeHTML }}{{ with .page }}<a href="{{ .RelPermalink }}">{{ $.name }}</a>{{ else }}{{ .name }}{{ end }}{{ printf "</h%d>" .level | safeHTML }}
+    {{ printf "<h%d>" .level | safeHTML }}{{ with .page }}<a href="{{ .RelPermalink }}">{{ $.name }}</a>{{ else with .link }}<a href="{{ . }}">{{ $.name }}</a>{{ else }}{{ .name }}{{ end }}{{ printf "</h%d>" .level | safeHTML }}
     <p>{{ .line }}{{ with .kind }} <span class="quiet">{{ . }}.</span>{{ end }}</p>
   </div>
   {{- with .page }}{{ with .Resources.Get "thumb.svg" }}

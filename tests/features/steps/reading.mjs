@@ -10,6 +10,7 @@ Given("my browser doesn't run scripts", async ({ browser, baseURL, kept }) => {
   kept.plain = await browser.newPage({ javaScriptEnabled: false, baseURL });
 });
 Given('my device is set to {word}', async ({ page }, colorScheme) => { await page.emulateMedia({ colorScheme }); });
+Given("my screen is as wide as a phone's", async ({ page }) => { await page.setViewportSize({ width: 390, height: 844 }); });
 When('my device turns dark', async ({ page }) => { await page.emulateMedia({ colorScheme: 'dark' }); });
 When("I open an address that doesn't exist", async ({ page }) => {
   const answer = await page.goto('/not/a/real/page');
@@ -28,6 +29,23 @@ Then('every page has all of its words', async ({ page, kept }) => {
     withScripts.forEach((text, i) => expect(text.startsWith(without[i]) && without[i] !== '' || text === '', `${path}: ${text}`).toBe(true));
   }
   await kept.plain.close();
+});
+
+Then('no word in the middle of its title is on a line by itself', async ({ page }) => {
+  for (const width of [360, 375, 390, 412, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    const lines = await page.locator('h1').evaluate((h1) => {
+      const text = h1.firstChild, found = {};
+      for (const { index, 0: word } of text.data.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(text, index);
+        range.setEnd(text, index + word.length);
+        (found[Math.round(range.getBoundingClientRect().top)] ??= []).push(word);
+      }
+      return Object.values(found);
+    });
+    for (const line of lines.slice(1, -1)) expect(line.length, `"${line.join(' ')}" at ${width}px`).toBeGreaterThan(1);
+  }
 });
 
 const LOOKS = { 'ink on banknote paper': 'light', 'cream on coffee': 'dark' };

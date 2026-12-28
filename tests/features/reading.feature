@@ -16,6 +16,11 @@ Feature: Reading the site
       | light   | ink on banknote paper    |
       | dark    | cream on coffee          |
 
+  Scenario: The first line on a phone
+    Given my screen is as wide as a phone's
+    When I open the home page
+    Then no word in the middle of its title is on a line by itself
+
   Scenario: The device turns dark while I'm reading
     Given my device is set to light
     And I'm on the home page

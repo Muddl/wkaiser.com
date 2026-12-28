@@ -6,9 +6,11 @@
   "type": "module",
   "scripts": {
     "build": "hugo --cleanDestinationDir --panicOnWarning",
-    "test": "npm run build && bddgen && playwright test",
+    "build:drafts": "npm run build -- --buildDrafts",
+    "test": "npm run build:drafts && bddgen && playwright test",
+    "evidence": "npm run build:drafts && bddgen && EVIDENCE=1 playwright test",
     "lint": "oxlint .",
-    "stills": "npm run build && node tests/stills.mjs"
+    "stills": "npm run build:drafts && node tests/stills.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

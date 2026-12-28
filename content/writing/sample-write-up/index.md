@@ -1,12 +1,13 @@
 ---
 title: A sample write-up
-description: Placeholder, here to show how words and each kind of picture sit together.
+description: How words and each kind of picture sit together. It stays off the site, as something to copy from.
 date: 2026-12-27
+draft: true
 ---
 
 ## The problem
 
-Placeholder text. Open with what was wrong or missing, in two or three sentences that someone outside the field can follow. What did you want to exist, and why wasn’t the obvious answer good enough?
+Open with what was wrong or missing, in two or three sentences that someone outside the field can follow. What did you want to exist, and why wasn’t the obvious answer good enough?
 
 > [!NOTE]
 > Side notes hold definitions, sources and tangents, so the main text stays short.
@@ -22,7 +23,7 @@ Then the idea itself. Here it is one question, asked once per pixel: is this poi
 
 *Three corners go in, the edge test decides which squares are inside, and the inside gets a blended color.*
 
-When something is easier to feel than to read, it becomes a live figure. It sits inside the text and never opens the page.
+When something is easier to show than to describe, use a live figure. Put it inside the text, never first.
 
 <live-figure script="triangle.js">
 
@@ -46,7 +47,7 @@ func edge(a, b, p Vec2) float64 {
 
 ## What I decided
 
-Placeholder text. The choice that mattered, what it cost, and what you turned down to get it. This section shows how you reason, so it gets the most words.
+The choice that mattered, what it cost, and what you turned down to get it. This section shows how you reason, so it gets the most words.
 
 A picture of the real thing, such as a screenshot or a render, is shown as it is.
 
@@ -56,7 +57,7 @@ A picture of the real thing, such as a screenshot or a render, is shown as it is
 
 A table is for exact values, and scrolls inside itself on a small screen.
 
-| Way of asking | Questions per pixel | Works for any triangle |
+| Way of asking | Checks per pixel | Works for any triangle |
 |---|---:|---|
 | Edge test | 3 | Yes |
 | Scan each row | 1 or 2 | With care at flat edges |
@@ -69,7 +70,7 @@ A short clip is for something that only makes sense in motion.
 
 ## What I’d change
 
-Placeholder text. What you would do differently now, and what you are still curious about.
+What you would do differently now, and what you are still curious about.
 
 > [!NOTE]
 > A link to the code goes here.

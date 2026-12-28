@@ -43,7 +43,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The name Wade Kaiser above a cone, a sphere and a box drawn in dots">
 <meta name="twitter:card" content="summary_large_image">
-{{- $wade := dict "@type" "Person" "name" "Wade Kaiser" "url" site.Home.Permalink "sameAs" (slice site.Params.github) }}
+{{- $wade := dict "@type" "Person" "name" "Wade Kaiser" "url" site.Home.Permalink "sameAs" (slice site.Params.github site.Params.linkedin) }}
 {{- if $home }}
 <script type="application/ld+json">{{ merge (dict "@context" "https://schema.org") $wade | jsonify | safeJS }}</script>
 {{- else if and .IsPage (eq .Type "writing") }}

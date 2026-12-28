@@ -7,8 +7,9 @@ Each link is the markdown behind a page. The page itself is at the same address 
 ## Pages
 
 {{ range where site.RegularPages "Section" "ne" "writing" }}{{ template "line" . }}{{ end }}
+{{- with where site.RegularPages "Section" "writing" }}
 ## Writing
 
-{{ range where site.RegularPages "Section" "writing" }}{{ template "line" . }}{{ end }}
+{{ range . }}{{ template "line" . }}{{ end }}{{ end }}
 {{- define "line" }}{{ $page := . }}{{ with partial "markdown-copy.html" . }}- [{{ $page.Title }}]({{ . }}): {{ $page.Description }}
 {{ end }}{{ end }}

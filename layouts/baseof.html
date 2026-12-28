@@ -8,14 +8,15 @@
   <a class="site-name" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
   <nav aria-label="Main">
     {{- $page := . }}
-    {{- range site.Menus.main }}
+    {{- range site.Menus.main }}{{ if .URL }}{{/* A draft has no address. */}}
     <a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent .Menu .) ($page.HasMenuCurrent .Menu .) (.Page.IsAncestor $page) }} aria-current="{{ cond (eq .Page $page) "page" "true" }}"{{ end }}>{{ .Name }}</a>
-    {{- end }}
+    {{- end }}{{ end }}
   </nav>
 </header>
 {{ block "main" . }}{{ end }}
 <footer class="site-footer">
   <span><a href="{{ site.Params.github }}">GitHub</a></span>
+  <span><a href="{{ site.Params.linkedin }}">LinkedIn</a></span>
   <span><a href="{{ (site.GetPage "/colophon").RelPermalink }}">How this site is made</a></span>
 </footer>
 </body>
