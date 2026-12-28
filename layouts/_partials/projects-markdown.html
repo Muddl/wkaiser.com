@@ -1,10 +1,12 @@
-{{- /* The same list as markdown, for the copy that agents read. */}}
+{{- /* The same list as markdown, for the copy that agents read. With dates if they have them. */}}
 {{- $lines := slice }}
 {{- range . }}
   {{- $name := .name }}
   {{- with .page }}{{ $name = printf "[%s](%s)" $name .Permalink }}{{ end }}
   {{- $links := slice }}
   {{- range .links }}{{ $links = $links | append (printf "[%s](%s)" (partial "address-name.html" .) .) }}{{ end }}
-  {{- $lines = $lines | append (printf "- **%s** (%s). %s %s" $name .kind .line (delimit $links ", ")) }}
+  {{- $when := "" }}
+  {{- with .began }}{{ $when = printf "%s: " (.Format "January 2006") }}{{ end }}
+  {{- $lines = $lines | append (printf "- %s**%s** (%s). %s %s" $when $name .kind .line (delimit $links ", ")) }}
 {{- end }}
 {{- return printf "%s\n" (delimit $lines "\n") }}

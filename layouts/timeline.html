@@ -1,0 +1,24 @@
+{{ define "main" }}
+<main class="writeup">
+  <div class="title-block">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </div>
+  {{- with .Content }}
+  <section class="section"><div class="text">
+    {{ . }}
+  </div></section>
+  {{- end }}
+  <ol class="timeline">
+    {{- range $project := partial "projects-by-date.html" . }}
+    <li>
+      <time class="when" datetime="{{ .began.Format "2006-01" }}">{{ .began.Format "January 2006" }}</time>
+      <div>
+        <h2>{{ with .page }}<a href="{{ .RelPermalink }}">{{ $project.name }}</a>{{ else }}{{ .name }}{{ end }}</h2>
+        <p>{{ .line }} <span class="quiet">{{ .kind }}.</span></p>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</main>
+{{ end }}

@@ -10,11 +10,11 @@ import { Given, When, Then } from './setup.mjs';
 const source = readFileSync('content/projects.md', 'utf8');
 export const listed = source.split(/^---$/m)[1].split(/^ {2}- /m).slice(1).map((entry) => {
   const detail = (name) => entry.match(new RegExp(`^\\s*${name}: (.*)$`, 'm'))?.[1];
-  return { name: detail('name'), line: detail('line'), kind: detail('kind'), page: detail('page'), links: [...entry.matchAll(/^\s+- (https:.*)$/gm)].map((m) => m[1]) };
+  return { name: detail('name'), line: detail('line'), kind: detail('kind'), started: detail('started'), page: detail('page'), links: [...entry.matchAll(/^\s+- (https:.*)$/gm)].map((m) => m[1]) };
 });
 
 // Builds a copy of the site with one more project at the top of the list, and opens that copy from then on.
-const NEW = { name: 'A new project', line: 'Only here for this test.', kind: 'Tool', started: '2020-02-03' };
+export const NEW = { name: 'A new project', line: 'Only here for this test.', kind: 'Tool', started: '2020-02-03' };
 export async function add(kept, folder, details) {
   const content = join(folder, 'content'), site = join(folder, 'site');
   cpSync('content', content, { recursive: true });
@@ -33,7 +33,7 @@ export async function add(kept, folder, details) {
 }
 
 const rows = (page) => page.locator('main .row');
-const added = (page) => rows(page).filter({ has: page.getByRole('heading', { name: NEW.name }) });
+const added = (page) => page.locator('main .row, main .timeline li').filter({ has: page.getByRole('heading', { name: NEW.name }) });
 
 Given('Wade lists a project without a write-up', async ({ kept, $testInfo }) => { await add(kept, $testInfo.outputPath('copy'), {}); });
 Given('Wade links a project to its write-up', async ({ kept, $testInfo }) => { await add(kept, $testInfo.outputPath('copy'), { page: '/writing/about-a-new-project' }); });

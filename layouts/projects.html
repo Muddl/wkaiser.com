@@ -5,9 +5,9 @@
     <p>{{ .Description }}</p>
   </div>
   {{- with .Content }}
-  <div class="text">
+  <section class="section"><div class="text">
     {{ . }}
-  </div>
+  </div></section>
   {{- end }}
   <div>
     {{- range partial "projects.html" . }}

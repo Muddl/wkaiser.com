@@ -4,7 +4,10 @@
 {{- if ne .Params.audience "people" }}
   {{- $path := printf "%sindex.md" (strings.TrimPrefix site.Home.RelPermalink .RelPermalink) }}
   {{- $text := printf "# %s\n\n%s\n\n%s" .Title .Description .RawContent }}
-  {{- if eq .Layout "projects" }}{{ $text = printf "%s\n\n%s" (strings.TrimSpace $text) (partial "projects-markdown.html" (partial "projects.html" .)) }}{{ end }}
+  {{- $projects := false }}
+  {{- if eq .Layout "projects" }}{{ $projects = partial "projects.html" . }}{{ end }}
+  {{- if eq .Layout "timeline" }}{{ $projects = partial "projects-by-date.html" . }}{{ end }}
+  {{- with $projects }}{{ $text = printf "%s\n\n%s" (strings.TrimSpace $text) (partial "projects-markdown.html" .) }}{{ end }}
   {{- $copy := resources.FromString $path $text }}
   {{- $copy.Publish }}
   {{- $url = $copy.Permalink }}
