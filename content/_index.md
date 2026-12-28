@@ -8,7 +8,7 @@ projects:
     kind: Graphics
     link: https://github.com/Muddl/go_toy_renderer
   - name: Thyme & Place
-    line: Estimates which fruit and vegetables are in season where you live, using monthly climate averages for 1991 to 2020. I check the estimates against published seasonal guides.
+    line: Estimates which fruit and vegetables are in season where you live, using monthly climate averages for 1991 to 2020. I check the estimates against published seasonal guides. It hasn’t launched yet.
     kind: Web app
     link: https://github.com/Muddl/thymeandplace
   - name: Puzzle Nook
