@@ -22,6 +22,7 @@ If the answer to 2 is people only, say that its markdown will still be public in
 - A write-up: a folder in `content/writing/` with a short name in lowercase and dashes, and `index.md` inside. `content/writing/sample-write-up/` shows every kind of block, and stays a draft. With the first real write-up, take `draft: true` out of `content/writing/_index.md`.
 - Any other page: one file in `content/`. The menu holds five links at most, so link to it from another page unless Wade wants it there.
 - A blog post: a folder in `content/blog/`, set up the same way. It needs no particular sections. `tests/samples/blog/every-kind-of-block/` shows what it can hold.
+- A demo: a folder in `content/demos/`, set up like a write-up. `content/demos/shading-with-dots/` is one to copy from. It isn't finished until it has scenarios in `tests/features/demos.feature` and the `test-demos` skill has passed.
 - Fill in `title`, `description` and `date`. Add `audience: people` only if that was the answer.
 - In a write-up, put in the section headings: The problem, How it works, What I decided, What I'd change.
 

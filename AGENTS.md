@@ -48,6 +48,8 @@ A blog post is a folder in `content/blog/`, and takes the same markdown as a wri
 
 A write-up is a folder in `content/writing/`, such as `how-a-triangle-gets-filled/`, with `index.md` and everything it uses. Its sections are The problem, How it works, What I decided and What I'd change. A short one can drop some.
 
+A demo is a folder in `content/demos/`, such as `shading-with-dots/`. It has at least one live figure, and the thinking behind it in words. Say what it was made for. Try plain canvas first. If a demo can't do without a library such as Three.js, put the library's file in that demo's folder, so only that page loads it.
+
 | To get | Write |
 |---|---|
 | A picture | `![What it shows](name.png)`. Add `name-night.png` for one that changes in dark mode |
@@ -59,7 +61,7 @@ A write-up is a folder in `content/writing/`, such as `how-a-triangle-gets-fille
 | A link to a page here | From the top of the site: `[About](/about/)` |
 | A small drawing in lists | `thumb.svg` in the folder, using the classes `f-ink`, `f-signal` and `f-extra`. Optional |
 
-After making or changing a live figure, run `npm run stills`. It takes the pictures shown before the script loads.
+After making or changing a live figure, run `npm run stills`. It takes the pictures shown before the script loads. For a demo, run the `test-demos` skill as well.
 
 `content/writing/sample-write-up/` has one of each. It's a draft, so it stays off the site. `hugo server -D` shows it.
 
@@ -87,3 +89,18 @@ There's no CV page until Wade shares what goes in it. It would be `content/cv.md
 - **GitHub reads `dependabot.yml` and the weekly jobs from `main`.** A change to them does nothing until it's released.
 - **Hugo's version is in `.hugo-version`, with its checksum.** A weekly job opens a pull request when there's a newer one. Its checks wait until Wade presses "Approve workflows to run". Never go below 0.173.0, which fixed a security problem.
 - **The list of AI crawlers is in `hugo.toml`.** New ones appear, so check it when you're in there.
+
+## Projects and the timeline
+
+Both pages use the list in `content/projects.md`, so a project is written once. The projects page keeps the order in the file. The timeline sorts by `started`.
+
+| Line | What it does |
+|---|---|
+| `name`, `line`, `kind` | The name, a sentence or two on what it's for, and what kind of thing it is |
+| `started` | The day of the first commit. The timeline shows the month |
+| `links` | Where to find it. The site names each link after its address |
+| `page` | Optional. A page here to read about it, such as `/writing/name`. The name links to it, and its `thumb.svg` sits beside the row on the projects page |
+
+The site isn't built if a project is missing anything but `page`.
+
+The `test-projects-page` and `test-timeline` skills run the checks for these pages and record pictures and video of them.

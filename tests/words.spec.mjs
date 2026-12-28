@@ -73,7 +73,7 @@ for (const path of pages) {
       .toEqual({ copy: !people, linked: people ? 0 : 1, snippet: !people, skipped: people });
     if (path === '/blog/') return; // llms.txt has the posts, not the page that lists them
     if (people) expect(listed).toBe(false);
-    else if (path !== '/' && path !== '/writing/') expect(listed).toBe(true);
+    else if (!['/', '/writing/', '/demos/'].includes(path)) expect(listed).toBe(true);
   });
 }
 
