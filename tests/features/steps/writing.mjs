@@ -21,7 +21,7 @@ Then('no page mentions Writing', ({ kept }) => {
 Then("the drafts aren't online", ({ kept }) => { expect(existsSync(join(kept.site, 'writing'))).toBe(false); });
 Then('the menu and the home page lead to it', ({ kept }) => {
   const home = kept.read('index.html');
-  expect(home).toMatch(/<nav[^>]*>\s*<a href="\/writing\/">Writing<\/a>/);
+  expect(home).toMatch(/<nav[^>]*>[^]*?<a href="\/writing\/">Writing<\/a>[^]*?<\/nav>/);
   expect(home).toContain('<a href="/writing/a-new-page/">A new page</a>');
   expect(kept.read('writing/index.html')).toContain('<a href="/writing/a-new-page/">A new page</a>');
 });
