@@ -5,7 +5,7 @@ on:
   pull_request:
   push:
     branches: [main]
-  workflow_dispatch: # the weekly Hugo update starts the checks this way
+  workflow_dispatch: # to publish again by hand
 permissions:
   contents: read
 # A newer commit on a pull request stops the checks for the older one. Publishing is never stopped halfway.

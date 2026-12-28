@@ -13,7 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      actions: write # to start the checks, since a pull request opened here doesn't start them itself
       contents: write
       pull-requests: write # also needs Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests"
     steps:
@@ -34,8 +33,7 @@ jobs:
           git switch -c "$branch"
           git commit -am "Update Hugo from $have to $latest"
           git push origin "$branch"
-          gh pr create --title "Update Hugo from $have to $latest" --body "What changed: https://github.com/gohugoio/hugo/releases/tag/v$latest"$'\n\n'"Security reports: https://github.com/gohugoio/hugo/security/advisories"
-          gh workflow run site.yml --ref "$branch"
+          gh pr create --title "Update Hugo from $have to $latest" --body "**Press \"Approve workflows to run\" below to start the checks.** GitHub holds them on a pull request that a workflow opened."$'\n\n'"What changed: https://github.com/gohugoio/hugo/releases/tag/v$latest"$'\n\n'"Security reports: https://github.com/gohugoio/hugo/security/advisories"
   dates:
     name: Dates that run out
     runs-on: ubuntu-latest
