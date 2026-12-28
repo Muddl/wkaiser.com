@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint"],
+  "env": { "builtin": true, "browser": true },
+  "rules": { "no-undef": "error", "no-redeclare": "error", "no-unused-vars": "error" },
+  "ignorePatterns": ["public/**"],
+  "overrides": [{ "files": ["**/*.mjs"], "env": { "node": true } }]
+}

@@ -1,0 +1,9 @@
+{{- /* A picture beside the page. If there is a second file ending in -night, dark mode gets that one. */}}
+{{- $image := .PageInner.Resources.Get .Destination }}
+{{- if not $image }}{{ errorf "%s: there is no picture called %q in the page's folder" .Position .Destination }}{{ else }}
+{{- if not .PlainText }}{{ errorf "%s: the picture %q needs words that describe it" .Position .Destination }}{{ end }}
+{{- $night := .PageInner.Resources.Get (replaceRE `(\.\w+)$` "-night$1" .Destination) }}
+{{- if $night }}<picture><source srcset="{{ $night.RelPermalink }}" media="(prefers-color-scheme: dark)">{{ end -}}
+<img class="picture" src="{{ $image.RelPermalink }}" alt="{{ .PlainText }}" width="{{ $image.Width }}" height="{{ $image.Height }}"{{ if gt .Ordinal 0 }} loading="lazy"{{ end }}>
+{{- if $night }}</picture>{{ end }}
+{{- end -}}

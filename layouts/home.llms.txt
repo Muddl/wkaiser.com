@@ -1,0 +1,14 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+Each link is the markdown behind a page. The page itself is at the same address without index.md.
+
+## Pages
+
+{{ range where site.RegularPages "Section" "ne" "writing" }}{{ template "line" . }}{{ end }}
+## Writing
+
+{{ range where site.RegularPages "Section" "writing" }}{{ template "line" . }}{{ end }}
+{{- define "line" }}{{ $page := . }}{{ with partial "markdown-copy.html" . }}- [{{ $page.Title }}]({{ . }}): {{ $page.Description }}
+{{ end }}{{ end }}

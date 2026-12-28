@@ -1,0 +1,65 @@
+# Checks every pull request. After a merge to main, checks again and puts the site online.
+# To undo a release, revert the change on main.
+name: Site
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: # the weekly Hugo update starts the checks this way
+permissions:
+  contents: read
+# A newer commit on a pull request stops the checks for the older one. Publishing is never stopped halfway.
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hugo
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Keep what a failed check saw
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failed-checks
+          path: test-results/
+          retention-days: 14
+  publish:
+    name: Publish
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hugo
+      - id: pages
+        uses: actions/configure-pages@v6
+      # GitHub says where the site lives, so the same build works before and after the domain is connected.
+      - run: hugo --panicOnWarning --baseURL "$ADDRESS/"
+        env:
+          ADDRESS: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+          include-hidden-files: true # or .well-known/security.txt is left behind
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,53 @@
+# Notes for anyone changing this site, person or agent
+
+Wade Kaiser's portfolio. Serious problems, light touch: the writing leads, the pictures explain, and nothing is there for show.
+
+## Rules
+
+- **Wade writes the words.** Never invent facts, opinions or stories about Wade or the projects. If something is missing, ask, or leave text that starts with "Placeholder".
+- **The design language decides the look.** It's at https://claude.ai/artifact/4wYJzGzEAPUqJf5KVEgim2, and its values are in `data/tokens.json`. Use a token by its job, such as `var(--ink)`, and never a color, size or font of your own. If a page needs something it lacks, change it there first.
+- **Content stays plain markdown.** It has to read well without this site. No shortcodes.
+- **Nothing from another company.** No outside scripts, fonts, embeds, trackers or cookies. The security policy in `layouts/_partials/head.html` blocks them.
+- **No themes, modules or packages in the site.** The packages in `package.json` only run the checks.
+- **The words arrive before any script runs.** A script may add to a page, never carry it.
+- **The repository is public, and so is its history.** No phone numbers, home address, email addresses or private drafts.
+- **Fix the page, not the check.** If a check is wrong, change it in its own commit and say why.
+- **Everything goes through a pull request.** Merging publishes, so leave that to Wade.
+
+## Writing a page
+
+The details at the top:
+
+| Line | What it does |
+|---|---|
+| `title`, `description` | Needed on every page. The description is the sentence under the title, in search results and in `llms.txt` |
+| `date` | On write-ups. The newest comes first |
+| `audience: people` | Asks AI to leave the page alone: no markdown copy, not in `llms.txt`, AI crawlers turned away in `robots.txt`, and no preview text in Google. It's a request, not a lock, and the markdown is still public here. **Ask Wade about this for every new page** |
+| `draft: true` | Keeps a page off the site. It's still public in the repository |
+
+A write-up is a folder in `content/writing/`, such as `how-a-triangle-gets-filled/`, with `index.md` and everything it uses. Its sections are The problem, How it works, What I decided and What I'd change. A short one can drop some.
+
+| To get | Write |
+|---|---|
+| A picture | `![What it shows](name.png)`. Add `name-night.png` for one that changes in dark mode |
+| A caption | A line all in `*italics*` right after a picture, diagram or clip. Every one needs it |
+| A side note | `> [!NOTE]` and the note on the next line. It moves beside the section it's in |
+| A diagram | A numbered list with `{.steps}` on the line after it. Two to four short steps, and one in bold is the one to look at |
+| A clip | One line of HTML: `<video src poster width height controls muted playsinline preload="metadata" aria-label>` |
+| A live figure | `<live-figure script="name.js">` around a picture and its caption. See the top of `assets/js/live-figure.js` |
+| A link to a page here | From the top of the site: `[About](/about/)` |
+| A small drawing in lists | `thumb.svg` in the folder, using the classes `f-ink`, `f-signal` and `f-extra`. Optional |
+
+After making or changing a live figure, run `npm run stills`. It takes the pictures shown before the script loads.
+
+The home page's words, project list and figure are all in `content/_index.md`. In the CV, each `###` under a `##` is an entry, and a line in italics right after it is when.
+
+## Things that will catch you out
+
+- **`placeholder = true` in `hugo.toml` keeps every page out of search engines.** Set it to `false` once the placeholder words are gone.
+- **The site has to work from a folder too,** since GitHub serves it at muddl.github.io/wkaiser.com/ until the domain is connected. In templates use `relURL` or `.RelPermalink`, never a plain `/`.
+- **Inline styles and scripts are blocked** by the security policy, `style="..."` included. A script can still set `element.style`.
+- **A crawler named in `robots.txt` ignores the rules for everyone else.** A new rule for everyone has to be repeated in the AI group.
+- **`security.txt` runs out.** Its date has to be less than a year away. The weekly job fails 45 days before.
+- **Hugo's version is in `.hugo-version`, with its checksum.** A weekly job opens a pull request when there's a newer one. Never go below 0.173.0, which fixed a security problem.
+- **The list of AI crawlers is in `hugo.toml`.** New ones appear, so check it when you're in there.

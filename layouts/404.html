@@ -1,0 +1,12 @@
+{{ define "main" }}
+<main class="writeup">
+  <div class="title-block">
+    <h1>That page isn’t here</h1>
+    <p>It may have moved, or the address may have a typo in it.</p>
+  </div>
+  <ul class="links">
+    <li><a href="{{ site.Home.RelPermalink }}">The home page</a></li>
+    <li><a href="{{ (site.GetPage "/writing").RelPermalink }}">Everything I’ve written</a></li>
+  </ul>
+</main>
+{{ end }}

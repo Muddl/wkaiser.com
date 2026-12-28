@@ -1,0 +1,4 @@
+{{- /* "> [!NOTE]" is a side note. Any other quote is a quote. */}}
+{{- if eq .Type "alert" }}<aside>{{ .Text }}</aside>
+{{ else }}<blockquote>{{ .Text }}</blockquote>
+{{ end -}}

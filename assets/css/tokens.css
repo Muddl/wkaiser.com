@@ -1,0 +1,28 @@
+/* Made from data/tokens.json when the site is built. Change values there. */
+{{- $t := hugo.Data.tokens }}
+{{ range $t.type.fonts }}
+@font-face { font-family: "{{ .family }}"; src: url("../fonts/{{ path.Base .file }}") format("woff2"); font-weight: {{ .weight }}; font-style: {{ .style }}; font-display: swap; }
+{{- end }}
+:root {
+  color-scheme: light dark;
+{{- range $t.color.tokens }}
+  --{{ .name }}: {{ .value.light }};
+{{- end }}
+{{- range $name, $value := $t.type.families }}
+  --font-{{ $name }}: {{ $value | safeCSS }};
+{{- end }}
+{{- range $t.spacing.tokens }}
+  --{{ .name }}: {{ .value }};
+{{- end }}
+{{- range $t.radius.tokens }}
+  --{{ .name }}: {{ .value }};
+{{- end }}
+}
+/* Paper is always light, so a printed page uses the day colors. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+{{- range $t.color.tokens }}
+    --{{ .name }}: {{ .value.dark }};
+{{- end }}
+  }
+}

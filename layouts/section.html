@@ -1,0 +1,13 @@
+{{ define "main" }}
+<main class="writeup">
+  <div class="title-block">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </div>
+  <div>
+    {{- range .RegularPages }}
+    {{ partial "row.html" (dict "name" .LinkTitle "line" .Description "kind" "" "level" 2 "page" .) }}
+    {{- end }}
+  </div>
+</main>
+{{ end }}

@@ -1,0 +1,14 @@
+name: Install Hugo
+description: Installs the version in .hugo-version, and stops if the download isn't the file we expect.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        read -r version sum < .hugo-version
+        file="hugo_${version}_linux-amd64.tar.gz"
+        cd "$RUNNER_TEMP"
+        curl -fsSLO "https://github.com/gohugoio/hugo/releases/download/v${version}/${file}"
+        echo "${sum}  ${file}" | sha256sum --check
+        mkdir -p hugo && tar -xzf "$file" -C hugo hugo
+        echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"

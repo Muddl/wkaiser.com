@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 } # security fixes don't wait
+    groups:
+      checks: { patterns: ["*"] }
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/hugo]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ["*"] }

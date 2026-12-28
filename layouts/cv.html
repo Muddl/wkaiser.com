@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- /* Under a "##", each "###" is an entry, and a line in italics right after it is when. */}}
+<main class="writeup">
+  <div class="title-block">
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </div>
+  {{- range split (replaceRE `<h2` "\x00<h2" .Content) "\x00" }}
+  {{- $parts := split (replaceRE `<h3` "\x00<h3" .) "\x00" }}
+  {{- with strings.TrimSpace (index $parts 0) }}
+  <section class="section"><div class="text">
+    {{ . | safeHTML }}
+    {{- with after 1 $parts }}
+    <ul class="timeline">
+      {{- range . }}
+      {{- $when := findRESubmatch `(?s)^(<h3.*?</h3>)\s*<p><em>(.*?)</em></p>` . 1 }}
+      <li>
+        {{- with $when }}
+        <span class="when">{{ index . 0 2 | safeHTML }}</span>
+        {{- end }}
+        <div>{{ replaceRE `(?s)^(<h3.*?</h3>)\s*<p><em>.*?</em></p>` "$1" . | safeHTML }}</div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div></section>
+  {{- end }}
+  {{- end }}
+</main>
+{{ end }}

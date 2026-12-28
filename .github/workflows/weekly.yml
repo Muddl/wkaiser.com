@@ -1,0 +1,49 @@
+# Once a week: opens a pull request when Hugo has a newer version, and fails if security.txt is about to expire.
+# GitHub emails the owner when it fails. It pauses schedules after 60 days without a change to the repository.
+name: Weekly upkeep
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hugo:
+    name: Newer Hugo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write # to start the checks, since a pull request opened here doesn't start them itself
+      contents: write
+      pull-requests: write # also needs Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests"
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read -r have _ < .hugo-version
+          latest="$(gh release view --repo gohugoio/hugo --json tagName --jq .tagName)"; latest="${latest#v}"
+          if [ "$(printf '%s\n%s\n' "$have" "$latest" | sort -V | tail -1)" = "$have" ]; then echo "Hugo $have is the newest."; exit 0; fi
+          branch="hugo-$latest"
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then echo "There is already a branch for $latest."; exit 0; fi
+          sum="$(curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${latest}/hugo_${latest}_checksums.txt" | awk -v f="hugo_${latest}_linux-amd64.tar.gz" '$2 == f { print $1 }')"
+          if ! [[ "$sum" =~ ^[0-9a-f]{64}$ ]]; then echo "::error::Hugo $latest has no checksum for this file."; exit 1; fi
+          echo "$latest $sum" > .hugo-version
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "Update Hugo from $have to $latest"
+          git push origin "$branch"
+          gh pr create --title "Update Hugo from $have to $latest" --body "What changed: https://github.com/gohugoio/hugo/releases/tag/v$latest"$'\n\n'"Security reports: https://github.com/gohugoio/hugo/security/advisories"
+          gh workflow run site.yml --ref "$branch"
+  dates:
+    name: Dates that run out
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          until="$(sed -n 's/^Expires: //p' static/.well-known/security.txt)"
+          days=$(( ($(date -d "$until" +%s) - $(date +%s)) / 86400 ))
+          echo "security.txt is good for $days more days."
+          if [ "$days" -lt 45 ]; then echo "::error::Set a new Expires date, less than a year away, in static/.well-known/security.txt."; exit 1; fi

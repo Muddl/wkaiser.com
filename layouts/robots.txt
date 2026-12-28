@@ -1,0 +1,9 @@
+# Search engines and AI crawlers are welcome.
+User-agent: *
+Allow: /
+{{ with where site.Pages "Params.audience" "people" }}
+# These pages were written for people. AI crawlers, please skip them.
+{{ range site.Params.aiCrawlers }}User-agent: {{ . }}
+{{ end }}{{ range . }}Disallow: {{ .RelPermalink }}
+{{ end }}{{ end }}
+Sitemap: {{ "sitemap.xml" | absURL }}

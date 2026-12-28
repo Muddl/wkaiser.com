@@ -1,0 +1,5 @@
+{{- /* A line in italics right after a picture, clip or diagram is its caption. */}}
+{{- $picture := `<img class="picture"[^>]*>|<picture>.*?</picture>|(?:<p>)?<video .*?</video>(?:</p>)?|<ol class="steps">.*?</ol>` }}
+{{- $html := . | replaceRE (printf `(?s)(%s)\s*<p><em>(.*?)</em></p>` $picture) "<figure>$1<figcaption>$2</figcaption></figure>" }}
+{{- $html = $html | replaceRE `<figure><p>` "<figure>" | replaceRE `</video></p><figcaption>` "</video><figcaption>" }}
+{{- return $html }}
