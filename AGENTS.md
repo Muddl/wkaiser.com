@@ -57,7 +57,7 @@ There's no CV page until Wade shares what goes in it. It would be `content/cv.md
 
 ## Things that will catch you out
 
-- **`placeholder = true` in `hugo.toml` keeps every page out of search engines.** Set it to `false` once the placeholder words are gone.
+- **`placeholder = true` in `hugo.toml` keeps every page out of search engines.** It's `false`, so the site can be listed. Set it back if placeholder words ever have to go online. The `test-search-listing` skill checks all of it.
 - **The site has to work from a folder too,** so it can be moved or previewed anywhere. In templates use `relURL` or `.RelPermalink`, never a plain `/`.
 - **Inline styles and scripts are blocked** by the security policy, `style="..."` included. A script can still set `element.style`.
 - **A crawler named in `robots.txt` ignores the rules for everyone else.** A new rule for everyone has to be repeated in the AI group.

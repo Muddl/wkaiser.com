@@ -5,7 +5,7 @@ import { expect } from '@playwright/test';
 export const test = bdd.extend({
   kept: async ({}, use) => { await use({}); }, // eslint-disable-line no-empty-pattern
 });
-export const { Given, When, Then } = createBdd(test);
+export const { Given, When, Then, After } = createBdd(test);
 
 const PAGES = { 'the home page': '/', 'the sample write-up': '/writing/sample-write-up/' };
 

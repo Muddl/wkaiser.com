@@ -10,8 +10,8 @@ github = "https://github.com/Muddl"
 linkedin = "https://www.linkedin.com/in/wkaiser"
 source = "https://github.com/Muddl/wkaiser.com"
 # While this is true, every page asks search engines not to list it.
-# Set it to false once the placeholder words are gone.
-placeholder = true
+# It's false now. Set it back if placeholder words ever have to go online.
+placeholder = false
 # Asked to skip any page marked `audience: people`. New ones appear, so look at this list now and then.
 aiCrawlers = [
   "GPTBot", "OAI-SearchBot", "ChatGPT-User",
