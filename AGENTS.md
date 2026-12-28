@@ -56,5 +56,5 @@ The home page's words, project list and figure are all in `content/_index.md`. I
 - **Inline styles and scripts are blocked** by the security policy, `style="..."` included. A script can still set `element.style`.
 - **A crawler named in `robots.txt` ignores the rules for everyone else.** A new rule for everyone has to be repeated in the AI group.
 - **`security.txt` runs out.** Its date has to be less than a year away. The weekly job fails 45 days before.
-- **Hugo's version is in `.hugo-version`, with its checksum.** A weekly job opens a pull request when there's a newer one. Never go below 0.173.0, which fixed a security problem.
+- **Hugo's version is in `.hugo-version`, with its checksum.** A weekly job opens a pull request when there's a newer one. Its checks wait until Wade presses "Approve workflows to run". Never go below 0.173.0, which fixed a security problem.
 - **The list of AI crawlers is in `hugo.toml`.** New ones appear, so check it when you're in there.
