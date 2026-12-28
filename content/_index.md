@@ -15,7 +15,7 @@ projects:
     line: A quiet place to play a few puzzles a day, with no accounts and no tracking. It started as a Christmas present for my mom.
     kind: Games
     link: https://puzzles.wkaiser.com
-  - name: Riot API servers
+  - name: Riot API MCP servers
     line: These let an AI model look up League of Legends and Teamfight Tactics data. The build fails if one part of the code reaches into another it shouldn’t.
     kind: Tool
     link: https://github.com/Muddl/riot-api-mcp-server

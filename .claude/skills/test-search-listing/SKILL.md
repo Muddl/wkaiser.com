@@ -33,9 +33,9 @@ Read the titles and descriptions as someone who sees only those. Would they clic
 
 Run `npm run lint` and `npm test`.
 
-## 4. After it's merged
+## 4. After it's merged to main
 
-Merging publishes. A few minutes later, look at the real site:
+Merging to `main` publishes. A few minutes later, look at the real site:
 
 ```sh
 curl -s https://wkaiser.com/robots.txt
