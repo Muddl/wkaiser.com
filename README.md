@@ -33,6 +33,6 @@ npm run lint     # mistakes in the scripts
 
 ## Publishing
 
-Changes go through a pull request. Once one is merged, the checks run again and the site goes online by itself. To undo a change, revert it on `main`.
+Changes gather on `develop` through pull requests. A release takes them to `main`, where the checks run again and the site goes online by itself. [AGENTS.md](AGENTS.md#branches) has the steps, including how to fix or undo something that's already online.
 
 The typefaces are under the SIL Open Font License, in [static/fonts/LICENSES.txt](static/fonts/LICENSES.txt).

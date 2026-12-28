@@ -1,13 +1,16 @@
+# These updates go into develop. Security fixes ignore this file's settings and go into main, the default branch.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: develop
     schedule: { interval: weekly }
-    cooldown: { default-days: 7 } # security fixes don't wait
+    cooldown: { default-days: 7 }
     groups:
       checks: { patterns: ["*"] }
   - package-ecosystem: github-actions
     directories: [/, /.github/actions/hugo]
+    target-branch: develop
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
     groups:

@@ -17,6 +17,8 @@ jobs:
       pull-requests: write # also needs Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests"
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: develop
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -33,7 +35,7 @@ jobs:
           git switch -c "$branch"
           git commit -am "Update Hugo from $have to $latest"
           git push origin "$branch"
-          gh pr create --title "Update Hugo from $have to $latest" --body "**Press \"Approve workflows to run\" below to start the checks.** GitHub holds them on a pull request that a workflow opened."$'\n\n'"What changed: https://github.com/gohugoio/hugo/releases/tag/v$latest"$'\n\n'"Security reports: https://github.com/gohugoio/hugo/security/advisories"
+          gh pr create --base develop --title "Update Hugo from $have to $latest" --body "**Press \"Approve workflows to run\" below to start the checks.** GitHub holds them on a pull request that a workflow opened."$'\n\n'"What changed: https://github.com/gohugoio/hugo/releases/tag/v$latest"$'\n\n'"Security reports: https://github.com/gohugoio/hugo/security/advisories"
   dates:
     name: Dates that run out
     runs-on: ubuntu-latest

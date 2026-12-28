@@ -32,4 +32,4 @@ If the answer to 2 is people only, say that its markdown will still be public in
 
 ## 4. Finish
 
-Run the `check-before-shipping` skill, then open a pull request that says who the page is for and lists any placeholders left.
+Run the `check-before-shipping` skill, then open a pull request into `develop` that says who the page is for and lists any placeholders left.
